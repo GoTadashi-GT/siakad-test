@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import GuestLayout from "../../components/layouts/GuestLayout.tsx";
 
+import { useForm } from "@inertiajs/react";
+
 type Role = "student" | "parent" | "teacher" | "principal" | "admin";
 
 const roleColors: Record<Role, string> = {
@@ -25,9 +27,14 @@ export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
 
+    const { data, setData, post, errors } = useForm({
+        email: "",
+        password: "",
+    });
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        navigate(roleUrls[selectedRole]);
+        post("/login");
     };
 
     const RoleButton = ({
