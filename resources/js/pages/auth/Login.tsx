@@ -22,14 +22,41 @@ const roleUrls: Record<Role, string> = {
     admin: "/admin/dashboard",
 };
 
+
 export default function Login() {
     const [selectedRole, setSelectedRole] = useState<Role>("student");
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const { data, setData, post, processing, errors } = useForm({
+        login: '',
+        password: '',
+    });
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         console.log(roleUrls[selectedRole]);
-        router.visit(roleUrls[selectedRole]);
+        console.log('data:\n', data);
+        // router.visit(roleUrls[selectedRole]); // HANYA Redirect Berdasarkan Role (tanpa data sensitif)
+        
+        // Inertia way - 1st option
+        // post('/login');
+
+        // Inertia way - 2nd option
+        // router.post('/select-role', {
+        //     role: selectedRole,
+        // });
+
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+
+        const json = await res.json();
+        console.log(json);
     };
 
     const RoleButton = ({
@@ -238,7 +265,9 @@ export default function Login() {
                                     </svg>
                                     <input
                                         type="text"
-                                        name="email"
+                                        name="login"
+                                        value={data.login}
+                                        onChange={(e) => setData('login', e.target.value)}
                                         className="input input-with-icon"
                                         placeholder="Enter your email or username"
                                         required
@@ -270,6 +299,8 @@ export default function Login() {
                                             showPassword ? "text" : "password"
                                         }
                                         name="password"
+                                        value={data.password}
+                                        onChange={(e) => setData('password', e.target.value)}
                                         className="input input-with-icon pr-12"
                                         placeholder="Enter your password"
                                         required
