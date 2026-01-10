@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
+import { Link } from "@inertiajs/react";
 import GuestLayout from '../components/layouts/GuestLayout.tsx';
 
 export default function Welcome() {
@@ -26,7 +27,7 @@ export default function Welcome() {
               <a href="#features" className="text-slate-600 hover:text-primary-600 font-medium transition-colors">Features</a>
               <a href="#roles" className="text-slate-600 hover:text-primary-600 font-medium transition-colors">User Roles</a>
               <a href="#about" className="text-slate-600 hover:text-primary-600 font-medium transition-colors">About</a>
-              <Link to="/login" className="btn btn-primary">Login</Link>
+              <Link href="/login" className="btn btn-primary">Login</Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -48,7 +49,7 @@ export default function Welcome() {
               <a href="#features" className="block text-slate-600 hover:text-primary-600 font-medium">Features</a>
               <a href="#roles" className="block text-slate-600 hover:text-primary-600 font-medium">User Roles</a>
               <a href="#about" className="block text-slate-600 hover:text-primary-600 font-medium">About</a>
-              <Link to="/login" className="btn btn-primary w-full">Login</Link>
+              <Link href="/login" className="btn btn-primary w-full">Login</Link>
             </div>
           </div>
         )}
@@ -78,7 +79,7 @@ export default function Welcome() {
                 A comprehensive platform for managing academic data, student progress, attendance, and seamless communication between students, parents, teachers, and administrators.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link to="/login" className="btn bg-white text-primary-700 hover:bg-blue-50 shadow-lg hover:shadow-xl transition-all">
+                <Link href="/login" className="btn bg-white text-primary-700 hover:bg-blue-50 shadow-lg hover:shadow-xl transition-all">
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                   </svg>
@@ -230,7 +231,7 @@ export default function Welcome() {
             ].map((item) => (
               <Link
                 key={item.role}
-                to={item.path}
+                href={item.path}
                 className="card p-6 border-2 border-transparent hover:border-primary-500 transition-all"
               >
                 <div className="flex items-center gap-4 mb-4">
@@ -345,16 +346,16 @@ export default function Welcome() {
                 <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
                 <li><a href="#roles" className="hover:text-white transition-colors">User Roles</a></li>
                 <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
-                <li><Link to="/login" className="hover:text-white transition-colors">Login</Link></li>
+                <li><Link href="/login" className="hover:text-white transition-colors">Login</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">User Portals</h4>
               <ul className="space-y-2 text-sm text-slate-400">
-                <li><Link to="/student/dashboard" className="hover:text-white transition-colors">Student Portal</Link></li>
-                <li><Link to="/parent/dashboard" className="hover:text-white transition-colors">Parent Portal</Link></li>
-                <li><Link to="/teacher/dashboard" className="hover:text-white transition-colors">Teacher Portal</Link></li>
-                <li><Link to="/admin/dashboard" className="hover:text-white transition-colors">Admin Portal</Link></li>
+                <li><Link href="/student/dashboard" className="hover:text-white transition-colors">Student Portal</Link></li>
+                <li><Link href="/parent/dashboard" className="hover:text-white transition-colors">Parent Portal</Link></li>
+                <li><Link href="/teacher/dashboard" className="hover:text-white transition-colors">Teacher Portal</Link></li>
+                <li><Link href="/admin/dashboard" className="hover:text-white transition-colors">Admin Portal</Link></li>
               </ul>
             </div>
             <div>

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import GuestLayout from "../../components/layouts/GuestLayout.tsx";
 
-import { useForm } from "@inertiajs/react";
+import { Link, useForm, router } from "@inertiajs/react";
 
 type Role = "student" | "parent" | "teacher" | "principal" | "admin";
 
@@ -25,16 +25,11 @@ const roleUrls: Record<Role, string> = {
 export default function Login() {
     const [selectedRole, setSelectedRole] = useState<Role>("student");
     const [showPassword, setShowPassword] = useState(false);
-    const navigate = useNavigate();
-
-    const { data, setData, post, errors } = useForm({
-        email: "",
-        password: "",
-    });
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        post("/login");
+        console.log(roleUrls[selectedRole]);
+        router.visit(roleUrls[selectedRole]);
     };
 
     const RoleButton = ({
@@ -75,7 +70,7 @@ export default function Login() {
                 <div className="relative w-full max-w-md animate-slide-up">
                     {/* Logo */}
                     <div className="text-center mb-8">
-                        <Link to="/" className="inline-flex items-center gap-3">
+                        <Link href="/" className="inline-flex items-center gap-3">
                             <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg animate-pulse-glow">
                                 <svg
                                     className="w-8 h-8 text-primary-600"
@@ -389,7 +384,7 @@ export default function Login() {
                     {/* Back to Home */}
                     <div className="text-center mt-6">
                         <Link
-                            to="/"
+                            href="/"
                             className="text-white/80 hover:text-white transition-colors inline-flex items-center gap-2"
                         >
                             <svg
