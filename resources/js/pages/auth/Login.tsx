@@ -26,6 +26,8 @@ const roleUrls: Record<Role, string> = {
 export default function Login() {
     const [selectedRole, setSelectedRole] = useState<Role>("student");
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm({
         login: '',
@@ -34,29 +36,49 @@ export default function Login() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log(roleUrls[selectedRole]);
-        console.log('data:\n', data);
-        // router.visit(roleUrls[selectedRole]); // HANYA Redirect Berdasarkan Role (tanpa data sensitif)
-        
-        // Inertia way - 1st option
-        // post('/login');
+        try {
+            console.log(roleUrls[selectedRole]);
+            console.log('data:\n', data);
+            console.log('selectedRole:\n', selectedRole);
+            // router.visit(roleUrls[selectedRole]); // HANYA Redirect Berdasarkan Role (tanpa data sensitif)
+            
+            // Inertia way - 1st option
+            // post('/login');
 
-        // Inertia way - 2nd option
-        // router.post('/select-role', {
-        //     role: selectedRole,
-        // });
+            // Inertia way - 2nd option
+            // router.post('/select-role', {
+            //     role: selectedRole,
+            // });
 
-        const res = await fetch('/api/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify(data),
-        });
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({
+                    login: data.login,
+                    password: data.password,
+                    role: selectedRole,
+                }),
+            });
 
-        const json = await res.json();
-        console.log(json);
+            if (!res.ok) {
+                const err = await res.json();
+                setError(err.message ?? 'Login failed');
+                return; 
+            }
+            
+            const json = await res.json();
+            console.log('json:\n', json);
+
+            router.visit(json.redirect_url);
+        } catch (error) {
+            console.error('Login failed:', error);
+            setError('Login failed');
+        } finally {
+            setLoading(false);
+        }
     };
 
     const RoleButton = ({
@@ -134,6 +156,18 @@ export default function Login() {
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-5">
+                            {error && (
+                                <div className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600">
+                                    {error}
+                                </div>
+                            )}  
+                            
+                            {loading && (
+                                <div className="flex items-center justify-center">
+                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500" />
+                                </div>
+                            )}
+                            
                             {/* Role Selector */}
                             <div>
                                 <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -374,6 +408,7 @@ export default function Login() {
                             {/* Submit Button */}
                             <button
                                 type="submit"
+                                disabled={loading}
                                 className="btn btn-primary w-full py-4 text-lg"
                             >
                                 <svg
@@ -389,7 +424,7 @@ export default function Login() {
                                         d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
                                     />
                                 </svg>
-                                Sign In
+                                {loading ? 'Signing in...' : 'Sign In'}
                             </button>
                         </form>
 

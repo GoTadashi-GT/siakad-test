@@ -14,6 +14,7 @@ class AuthController extends Controller
         $request->validate([
             'login'    => 'required', // username or email
             'password' => 'required',
+            'role'     => 'required'
         ]);
 
         $user = User::where('email', $request->login)
@@ -24,6 +25,10 @@ class AuthController extends Controller
             return response()->json([
                 'message' => 'Invalid credentials'
             ], 401);
+        } else if ($user->role != $request->role) {
+            return response()->json([
+                'message' => 'Invalid role'
+            ], 401);
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -31,12 +36,13 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login success',
             'token'   => $token,
-            'user'    => [
-                'id'       => $user->id,
-                'username' => $user->username,
-                'email'    => $user->email,
-                'role'     => $user->role,
-            ]
+            // 'user'    => [
+            //     'id'       => $user->id,
+            //     'username' => $user->username,
+            //     'email'    => $user->email,
+            //     'role'     => $user->role,
+            // ],
+            'redirect_url' => '/' . $user->role . '/dashboard'
         ]);
     }
 
