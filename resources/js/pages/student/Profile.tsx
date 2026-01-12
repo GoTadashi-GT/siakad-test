@@ -65,47 +65,47 @@ export default function StudentProfile() {
             <div className="w-32 h-32 rounded-full bg-primary-100 flex items-center justify-center mb-4">
               <span className="text-4xl font-bold text-primary-600">{initials}</span>
             </div>
-            <h2 className="text-xl font-bold text-slate-800">{student?.full_name || "Ahmad Santoso"}</h2>
+            <h2 className="text-xl font-bold text-slate-400">{student?.full_name || "Ahmad Santoso"}</h2>
             <p className="text-slate-500">Student ID: {student?.id || "1"}</p>
             <p className="text-slate-500">User: {student?.user?.username || "ahmad123"}</p>
             <button className="btn btn-primary mt-4 bg-blue-600 text-white px-4 py-2 rounded">Edit Profile</button>
           </div>
         </Card>
 
-        {/* Personal Information Tengah (Ini yang tadi kosong) */}
+        {/* Personal Information  */}
         <Card className="lg:col-span-2">
           <h3 className="text-lg font-bold text-slate-800 mb-4 text-left">Personal Information</h3>
           <div className="grid md:grid-cols-2 gap-4 text-left">
             <div>
               <label className="text-sm text-slate-500">Full Name</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.full_name || "-"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.full_name || "-"}</p>
             </div>
             <div>
               <label className="text-sm text-slate-500">Email</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.email || "-"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.email || "-"}</p>
             </div>
             <div>
               <label className="text-sm text-slate-500">Phone</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.phone_number || "-"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.phone_number || "-"}</p>
             </div>
             <div>
               <label className="text-sm text-slate-500">Date of Birth</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.date_of_birth || "-"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.date_of_birth || "-"}</p>
             </div>
             <div>
               <label className="text-sm text-slate-500">Address</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.home_address || "-"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.home_address || "-"}</p>
             </div>
             <div>
               <label className="text-sm text-slate-500">Parent/Guardian</label>
-              <p className="font-medium text-slate-800 border-b pb-1">{student?.parents?.[0]?.full_name || "Budi Santoso"}</p>
+              <p className="font-medium text-slate-500 border-b pb-1">{student?.parents?.[0]?.full_name || "Budi Santoso"}</p>
             </div>
           </div>
         </Card>
 
         {/* Academic Information Bawah */}
         <Card className="lg:col-span-3">
-          <h3 className="text-lg font-bold text-slate-800 mb-4 text-left">Academic Information</h3>
+          <h3 className="text-lg font-bold text-slate-500 mb-4 text-left">Academic Information</h3>
           <div className="grid md:grid-cols-4 gap-4">
             <div className="p-4 bg-slate-50 rounded-lg">
               <p className="text-sm text-slate-500">Current GPA</p>
