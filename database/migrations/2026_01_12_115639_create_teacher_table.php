@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->enum('gender', ['m', 'f']);
             $table->string('place_of_birth');
-            $table->string('date_of_birth');
+            $table->date('date_of_birth');
             $table->string('phone_number')->unique();
             $table->string('home_address');
             $table->timestamps();
