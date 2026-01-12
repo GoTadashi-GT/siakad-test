@@ -11,10 +11,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'username' => 'admin',
-            'email'    => 'admin@siakad.com',
-            'password' => Hash::make('admin'),
-            'role'     => 'admin',
+            'username' => 'ahmad',
+            'email' => 'ahmad@example.com',
+            'password' => Hash::make('password'),
+            'role' => 'student',
         ]);
     }
 }

@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\ClassScheduleModel;
+use App\Models\ClassDetailModel;
+use App\Models\SubjectModel;
+use App\Models\TeacherModel;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class ClassScheduleSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        //
+        ClassScheduleModel::create([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_MONDAY,
+            'start_time' => '07:30',
+            'end_time' => '09:00',
+        ]);
+    }
+}
