@@ -8,7 +8,7 @@
     <div class="absolute inset-0 gradient-mesh opacity-30"></div>
     <div class="absolute top-10 right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
     <div class="absolute bottom-10 left-20 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl"></div>
-    
+
     <div class="relative w-full max-w-md animate-slide-up">
         <!-- Logo -->
         <div class="text-center mb-8">
@@ -22,17 +22,17 @@
             </a>
             <p class="text-blue-200 mt-2">School Academic Information System</p>
         </div>
-        
+
         <!-- Login Card -->
         <div class="glass rounded-3xl p-8 shadow-2xl">
             <div class="text-center mb-8">
                 <h1 class="text-2xl font-bold text-slate-800 mb-2">Welcome Back!</h1>
                 <p class="text-slate-500">Sign in to your account to continue</p>
             </div>
-            
+
             <form action="#" method="POST" class="space-y-5">
                 @csrf
-                
+
                 <!-- Role Selector -->
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-2">Login as</label>
@@ -81,7 +81,7 @@
                     </div>
                     <input type="hidden" name="role" id="role-input" value="student">
                 </div>
-                
+
                 <!-- Email -->
                 <div class="input-group">
                     <label class="block text-sm font-medium text-slate-700 mb-2">Email or Username</label>
@@ -92,7 +92,7 @@
                         <input type="text" name="email" class="input input-with-icon" placeholder="Enter your email or username" required>
                     </div>
                 </div>
-                
+
                 <!-- Password -->
                 <div class="input-group">
                     <label class="block text-sm font-medium text-slate-700 mb-2">Password</label>
@@ -112,7 +112,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- Remember & Forgot -->
                 <div class="flex items-center justify-between">
                     <label class="flex items-center gap-2 cursor-pointer">
@@ -121,7 +121,7 @@
                     </label>
                     <a href="#" class="text-sm text-primary-600 hover:text-primary-700 font-medium">Forgot password?</a>
                 </div>
-                
+
                 <!-- Submit Button -->
                 <button type="submit" id="login-btn" class="btn btn-primary w-full py-4 text-lg">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,7 +130,7 @@
                     Sign In
                 </button>
             </form>
-            
+
             <!-- Security Badge -->
             <div class="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500">
                 <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@
                 Secured with token-based authentication
             </div>
         </div>
-        
+
         <!-- Back to Home -->
         <div class="text-center mt-6">
             <a href="/" class="text-white/80 hover:text-white transition-colors inline-flex items-center gap-2">
@@ -155,7 +155,7 @@
 <script>
     // Role selector functionality
     let selectedUrl = '/student/dashboard';
-    
+
     document.querySelectorAll('.role-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             // Remove active state from all buttons
@@ -163,7 +163,7 @@
                 b.classList.remove('active', 'border-blue-500', 'border-purple-500', 'border-green-500', 'border-amber-500', 'border-rose-500');
                 b.classList.add('border-transparent');
             });
-            
+
             // Add active state to clicked button
             const role = this.dataset.role;
             selectedUrl = this.dataset.url;
@@ -176,21 +176,21 @@
             };
             this.classList.add('active', colorMap[role]);
             this.classList.remove('border-transparent');
-            
+
             // Update hidden input
             document.getElementById('role-input').value = role;
         });
     });
-    
+
     // Set initial active state
     document.querySelector('.role-btn[data-role="student"]')?.classList.add('border-blue-500');
-    
+
     // Password toggle
     document.getElementById('toggle-password')?.addEventListener('click', function() {
         const passwordInput = document.getElementById('password');
         const eyeOpen = document.getElementById('eye-open');
         const eyeClosed = document.getElementById('eye-closed');
-        
+
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
             eyeOpen.classList.add('hidden');
@@ -201,7 +201,7 @@
             eyeClosed.classList.add('hidden');
         }
     });
-    
+
     // Demo login - redirect to selected role dashboard
     document.querySelector('form')?.addEventListener('submit', function(e) {
         e.preventDefault();

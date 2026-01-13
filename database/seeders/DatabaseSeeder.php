@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,14 +13,33 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     * 
+     * How to run:
+     * php artisan db:seed
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // // Disable foreign key constraints
+        // Schema::disableForeignKeyConstraints();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Call your seeders here
+        $this->call([
+            StudentSeeder::class,
+            ParentSeeder::class,
+            TeacherSeeder::class,
+            SubjectSeeder::class,
+            ClassSeeder::class,
+            AcademicDetailSeeder::class,
+            ParentChildSeeder::class,
+            ClassDetailSeeder::class,
+            ClassStudentSeeder::class,
+            ClassScheduleSeeder::class,
+            AssignmentSeeder::class,
+            AttendanceSeeder::class,
+            StudentGradeSeeder::class,
         ]);
+
+        // // Re-enable foreign key constraints
+        // Schema::enableForeignKeyConstraints();
     }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, usePage } from '@inertiajs/react';
 
 interface SidebarItem {
   path: string;
@@ -65,7 +65,7 @@ export default function DashboardLayout({
   sidebarItems,
 }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const location = useLocation();
+  const page = usePage();
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const closeSidebar = () => setSidebarOpen(false);
@@ -96,8 +96,8 @@ export default function DashboardLayout({
               {sidebarItems.map((item) => (
                 <Link
                   key={item.path}
-                  to={item.path}
-                  className={`sidebar-item ${location.pathname === item.path ? 'active' : ''}`}
+                  href={item.path}
+                  className={`sidebar-item ${page.props.pathname === item.path ? 'active' : ''}`}
                   onClick={closeSidebar}
                 >
                   {item.icon}
@@ -117,7 +117,7 @@ export default function DashboardLayout({
                 <p className="text-white text-sm font-medium truncate">{userName}</p>
                 <p className="text-slate-400 text-xs truncate">{userRole}</p>
               </div>
-              <Link to="/login" className="text-slate-400 hover:text-white transition-colors">
+              <Link href="/login" className="text-slate-400 hover:text-white transition-colors">
                 {Icons.logout}
               </Link>
             </div>

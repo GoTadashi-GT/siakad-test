@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -9,8 +9,9 @@
 
 @theme {
     /* Typography */
-    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    
+    --font-sans: "Inter", "Instrument Sans", ui-sans-serif, system-ui,
+        sans-serif;
+
     /* Primary Colors - Blue gradient */
     --color-primary-50: #eff6ff;
     --color-primary-100: #dbeafe;
@@ -22,7 +23,7 @@
     --color-primary-700: #1d4ed8;
     --color-primary-800: #1e40af;
     --color-primary-900: #1e3a8a;
-    
+
     /* Secondary Colors - Emerald */
     --color-secondary-50: #ecfdf5;
     --color-secondary-100: #d1fae5;
@@ -34,7 +35,7 @@
     --color-secondary-700: #047857;
     --color-secondary-800: #065f46;
     --color-secondary-900: #064e3b;
-    
+
     /* Accent Colors - Amber */
     --color-accent-50: #fffbeb;
     --color-accent-100: #fef3c7;
@@ -46,7 +47,7 @@
     --color-accent-700: #b45309;
     --color-accent-800: #92400e;
     --color-accent-900: #78350f;
-    
+
     /* Neutral Colors */
     --color-slate-50: #f8fafc;
     --color-slate-100: #f1f5f9;
@@ -59,7 +60,7 @@
     --color-slate-800: #1e293b;
     --color-slate-900: #0f172a;
     --color-slate-950: #020617;
-    
+
     /* Status Colors */
     --color-success: #10b981;
     --color-warning: #f59e0b;
@@ -68,7 +69,7 @@
 }
 
 /* Google Font Import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 
 /* Base Styles */
 html {
@@ -116,13 +117,36 @@ body {
 }
 
 .gradient-mesh {
-    background: 
-        radial-gradient(at 40% 20%, hsla(228, 80%, 60%, 0.3) 0px, transparent 50%),
-        radial-gradient(at 80% 0%, hsla(189, 80%, 56%, 0.2) 0px, transparent 50%),
-        radial-gradient(at 0% 50%, hsla(355, 80%, 60%, 0.1) 0px, transparent 50%),
-        radial-gradient(at 80% 50%, hsla(340, 80%, 60%, 0.15) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, hsla(269, 80%, 60%, 0.2) 0px, transparent 50%),
-        radial-gradient(at 80% 100%, hsla(120, 80%, 60%, 0.1) 0px, transparent 50%),
+    background: radial-gradient(
+            at 40% 20%,
+            hsla(228, 80%, 60%, 0.3) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 80% 0%,
+            hsla(189, 80%, 56%, 0.2) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 0% 50%,
+            hsla(355, 80%, 60%, 0.1) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 80% 50%,
+            hsla(340, 80%, 60%, 0.15) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 0% 100%,
+            hsla(269, 80%, 60%, 0.2) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 80% 100%,
+            hsla(120, 80%, 60%, 0.1) 0px,
+            transparent 50%
+        ),
         radial-gradient(at 0% 0%, hsla(45, 80%, 60%, 0.1) 0px, transparent 50%);
 }
 
@@ -140,7 +164,11 @@ body {
 }
 
 .card-gradient {
-    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.7) 100%
+    );
     backdrop-filter: blur(10px);
 }
 
@@ -344,23 +372,43 @@ body {
 
 /* Animations */
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.5); }
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+    }
 }
 
 @keyframes slide-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .animate-float {
@@ -380,11 +428,21 @@ body {
 }
 
 /* Delay utilities for staggered animations */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
+.delay-100 {
+    animation-delay: 0.1s;
+}
+.delay-200 {
+    animation-delay: 0.2s;
+}
+.delay-300 {
+    animation-delay: 0.3s;
+}
+.delay-400 {
+    animation-delay: 0.4s;
+}
+.delay-500 {
+    animation-delay: 0.5s;
+}
 
 /* Chart Container */
 .chart-container {
@@ -394,11 +452,21 @@ body {
 }
 
 /* Role Colors */
-.role-student { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
-.role-parent { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
-.role-teacher { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-.role-principal { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-.role-admin { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
+.role-student {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+.role-parent {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+}
+.role-teacher {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+.role-principal {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+.role-admin {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
 
 /* Scrollbar */
 ::-webkit-scrollbar {
@@ -425,14 +493,14 @@ body {
     .card {
         border-radius: 0.75rem;
     }
-    
+
     .sidebar {
         position: fixed;
         left: -100%;
         z-index: 50;
         transition: left 0.3s ease;
     }
-    
+
     .sidebar.open {
         left: 0;
     }
@@ -444,12 +512,12 @@ body {
         background: rgba(30, 41, 59, 0.8);
         border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    
+
     .card {
         background: #1e293b;
         color: #f1f5f9;
     }
-    
+
     .input {
         background: #334155;
         border-color: #475569;
