@@ -11,19 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('students', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-    $table->string('full_name');
-    $table->string('email')->unique();
-    $table->enum('gender', ['m', 'f']);
-    $table->string('place_of_birth');
-    $table->date('date_of_birth');
-    $table->string('phone_number');
-    $table->text('home_address');
-    $table->year('entry_year');
-    $table->timestamps();
-});
+        //         Schema::create('students', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+        //     $table->string('full_name');
+        //     $table->string('email')->unique();
+        //     $table->enum('gender', ['m', 'f']);
+        //     $table->string('place_of_birth');
+        //     $table->date('date_of_birth');
+        //     $table->string('phone_number');
+        //     $table->text('home_address');
+        //     $table->year('entry_year');
+        //     $table->timestamps();
+        // });
     }
 
     /**

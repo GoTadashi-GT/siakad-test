@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Student;
+use App\Models\StudentModel;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -14,7 +14,11 @@ class StudentController extends Controller
     public function getProfile(): JsonResponse
     {
         // Fetch the first student with their parents and user account details
-        $student = Student::with(['user', 'parents'])->first();
+        // $student = Student::with(['user', 'parent'])->first();
+        $student = StudentModel::with([
+            'user',
+            'parentChildren.parent.user'
+        ])->first();
 
         if (!$student) {
             return response()->json([
