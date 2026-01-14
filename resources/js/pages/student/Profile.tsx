@@ -122,11 +122,13 @@ export default function StudentProfile() {
                             </p>
                         </div>
                         <div>
-                            <label className="text-sm text-slate-500">Date of Birth</label>
-                            <p className="font-medium text-slate-500 border-b pb-1">
-                                {student?.date_of_birth || "-"}
-                            </p>
-                        </div>
+    <label className="text-sm text-slate-500">Date of Birth</label>
+    <p className="font-medium text-slate-500 border-b pb-1">
+        {student?.date_of_birth
+            ? student.date_of_birth.split('T')[0] // Mengambil bagian sebelum huruf 'T'
+            : "-"}
+    </p>
+</div>
                         <div>
                             <label className="text-sm text-slate-500">Address</label>
                             <p className="font-medium text-slate-500 border-b pb-1">
@@ -193,7 +195,7 @@ export default function StudentProfile() {
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <label className="text-sm font-semibold text-slate-600">Date of Birth</label>
-                                    <input type="date" defaultValue={student?.date_of_birth} className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    <input type="date" defaultValue={student?.date_of_birth } className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
                                 </div>
                                 <div className="md:col-span-2 flex flex-col gap-1">
                                     <label className="text-sm font-semibold text-slate-600">Address</label>
