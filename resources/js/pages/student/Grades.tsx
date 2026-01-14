@@ -205,21 +205,19 @@ export default function StudentGrades() {
 
                 <Table
                     // Old
-                    // headers={[
-                    //     "Subject",
-                    //     "Midterm",
-                    //     "Final",
-                    //     "Assignment",
-                    //     "Average",
-                    //     "Grade",
-                    // ]}
-
-                    headers={["Subject", "Assignment", "Grade"]}
+                    headers={[
+                        "Subject",
+                        "Midterm",
+                        "Final",
+                        "Assignment",
+                        "Average",
+                        "Grade",
+                    ]}
                 >
                     {/* Old */}
                     {/* Dummy : gradesData */}
                     {/* API : grades */}
-                    {/* {gradesData.map((item, index) => (
+                    {grades.map((item, index) => (
                         <tr key={index}>
                             <td className="font-medium">{item.subject}</td>
                             <td>{item.midterm}</td>
@@ -241,14 +239,6 @@ export default function StudentGrades() {
                                     {item.grade}
                                 </Badge>
                             </td>
-                        </tr>
-                    ))} */}
-
-                    {grades.map((item, index) => (
-                        <tr key={index}>
-                            <td className="font-medium">{item.subject}</td>
-                            <td>{item.assignment}</td>
-                            <td>{item.grade}</td>
                         </tr>
                     ))}
                 </Table>
