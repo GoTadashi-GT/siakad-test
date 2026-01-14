@@ -34,4 +34,9 @@ class ParentModel extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function parentChildren()
+    {
+        return $this->hasMany(ParentChildrenModel::class, 'parent_id');
+    }
 }

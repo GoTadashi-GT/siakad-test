@@ -45,4 +45,9 @@ class StudentModel extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function parentChildren()
+    {
+        return $this->hasMany(ParentChildrenModel::class, 'student_id');
+    }
 }
