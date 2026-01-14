@@ -16,8 +16,16 @@ const sidebarItems = [
     { path: "/student/profile", label: "Profile", icon: <ProfileIcon /> },
     { path: "/student/schedule", label: "Schedule", icon: <ScheduleIcon /> },
     { path: "/student/grades", label: "Grades", icon: <GradesIcon /> },
-    { path: "/student/attendance", label: "Attendance", icon: <AttendanceIcon /> },
-    { path: "/student/assignments", label: "Assignments", icon: <AssignmentsIcon /> },
+    {
+        path: "/student/attendance",
+        label: "Attendance",
+        icon: <AttendanceIcon />,
+    },
+    {
+        path: "/student/assignments",
+        label: "Assignments",
+        icon: <AssignmentsIcon />,
+    },
     { path: "/student/payments", label: "Payments", icon: <PaymentsIcon /> },
 ];
 
@@ -90,7 +98,7 @@ export default function StudentProfile() {
                         {/* 2. TAMBAHKAN ONCLICK UNTUK BUKA MODAL */}
                         <button
                             onClick={() => setIsModalOpen(true)}
-                            className="btn btn-primary mt-4 bg-blue-600 text-white px-4 py-2 rounded"
+                            className="btn btn-primary  mt-4 bg-blue-600 text-white px-4 py-2 rounded"
                         >
                             Edit Profile
                         </button>
@@ -104,41 +112,55 @@ export default function StudentProfile() {
                     </h3>
                     <div className="grid md:grid-cols-2 gap-4 text-left">
                         <div>
-                            <label className="text-sm text-slate-500">Full Name</label>
+                            <label className="text-sm text-slate-500">
+                                Full Name
+                            </label>
                             <p className="font-medium text-slate-500 border-b pb-1">
                                 {student?.full_name || "-"}
                             </p>
                         </div>
                         <div>
-                            <label className="text-sm text-slate-500">Email</label>
+                            <label className="text-sm text-slate-500">
+                                Email
+                            </label>
                             <p className="font-medium text-slate-500 border-b pb-1">
                                 {student?.email || "-"}
                             </p>
                         </div>
                         <div>
-                            <label className="text-sm text-slate-500">Phone</label>
+                            <label className="text-sm text-slate-500">
+                                Phone
+                            </label>
                             <p className="font-medium text-slate-500 border-b pb-1">
                                 {student?.phone_number || "-"}
                             </p>
                         </div>
                         <div>
-    <label className="text-sm text-slate-500">Date of Birth</label>
-    <p className="font-medium text-slate-500 border-b pb-1">
-        {student?.date_of_birth
-            ? student.date_of_birth.split('T')[0] // Mengambil bagian sebelum huruf 'T'
-            : "-"}
-    </p>
-</div>
+                            <label className="text-sm text-slate-500">
+                                Date of Birth
+                            </label>
+                            <p className="font-medium text-slate-500 border-b pb-1">
+                                {student?.date_of_birth
+                                    ? student.date_of_birth.split("T")[0]
+                                    : "-"}
+                            </p>
+                        </div>
+
                         <div>
-                            <label className="text-sm text-slate-500">Address</label>
+                            <label className="text-sm text-slate-500">
+                                Address
+                            </label>
                             <p className="font-medium text-slate-500 border-b pb-1">
                                 {student?.home_address || "-"}
                             </p>
                         </div>
                         <div>
-                            <label className="text-sm text-slate-500">Parent/Guardian</label>
+                            <label className="text-sm text-slate-500">
+                                Parent/Guardian
+                            </label>
                             <p className="font-medium text-slate-500 border-b pb-1">
-                                {student?.parents?.[0]?.full_name || "Budi Santoso"}
+                                {student?.parents?.[0]?.full_name ||
+                                    "Budi Santoso"}
                             </p>
                         </div>
                     </div>
@@ -151,19 +173,29 @@ export default function StudentProfile() {
                     </h3>
                     <div className="grid md:grid-cols-4 gap-4">
                         <div className="p-4 bg-slate-50 rounded-lg">
-                            <p className="text-sm text-slate-500">Current GPA</p>
-                            <p className="text-2xl font-bold text-primary-600">3.75</p>
+                            <p className="text-sm text-slate-500">
+                                Current GPA
+                            </p>
+                            <p className="text-2xl font-bold text-primary-600">
+                                3.75
+                            </p>
                         </div>
                         <div className="p-4 bg-slate-50 rounded-lg">
                             <p className="text-sm text-slate-500">Attendance</p>
-                            <p className="text-2xl font-bold text-green-600">95%</p>
+                            <p className="text-2xl font-bold text-green-600">
+                                95%
+                            </p>
                         </div>
                         <div className="p-4 bg-slate-50 rounded-lg">
                             <p className="text-sm text-slate-500">Class Rank</p>
-                            <p className="text-2xl font-bold text-amber-600">#3</p>
+                            <p className="text-2xl font-bold text-amber-600">
+                                #3
+                            </p>
                         </div>
                         <div className="p-4 bg-slate-50 rounded-lg">
-                            <p className="text-sm text-slate-500">Enrolled Since</p>
+                            <p className="text-sm text-slate-500">
+                                Enrolled Since
+                            </p>
                             <p className="text-2xl font-bold text-purple-600">
                                 {student?.entry_year || "2022"}
                             </p>
@@ -176,35 +208,89 @@ export default function StudentProfile() {
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
                         <div className="bg-white w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
                             <div className="p-6 border-b flex justify-between items-center">
-                                <h2 className="text-xl font-bold text-slate-800">Edit Profile Information</h2>
-                                <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+                                <h2 className="text-xl font-bold text-slate-800">
+                                    Edit Profile Information
+                                </h2>
+                                <button
+                                    onClick={() => setIsModalOpen(false)}
+                                    className="text-slate-400 hover:text-slate-600 text-2xl"
+                                >
+                                    &times;
+                                </button>
                             </div>
 
                             <form className="p-6 grid md:grid-cols-2 gap-4 text-left">
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-sm font-semibold text-slate-600">Full Name</label>
-                                    <input type="text" defaultValue={student?.full_name} className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    <label className="text-sm font-semibold text-slate-600">
+                                        Full Name
+                                    </label>
+                                    <input
+                                        type="text"
+                                        defaultValue={student?.full_name}
+                                        className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-sm font-semibold text-slate-600">Email</label>
-                                    <input type="email" defaultValue={student?.email} className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    <label className="text-sm font-semibold text-slate-600">
+                                        Email
+                                    </label>
+                                    <input
+                                        type="email"
+                                        defaultValue={student?.email}
+                                        className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-sm font-semibold text-slate-600">Phone</label>
-                                    <input type="text" defaultValue={student?.phone_number} className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    <label className="text-sm font-semibold text-slate-600">
+                                        Phone
+                                    </label>
+                                    <input
+                                        type="text"
+                                        defaultValue={student?.phone_number}
+                                        className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-sm font-semibold text-slate-600">Date of Birth</label>
-                                    <input type="date" defaultValue={student?.date_of_birth } className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
-                                </div>
+                                    <label className="text-sm font-semibold text-slate-600">
+                                        Date of Birth
+                                    </label>
+                                    <input
+                                        type="date"
+                                        name="date_of_birth"
+                                        defaultValue={
+                                            student?.date_of_birth
+                                                ? student.date_of_birth.split(
+                                                      "T",
+                                                  )[0]
+                                                : ""
+                                        }
+                                        className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                                    />
+                                </div>{" "}
                                 <div className="md:col-span-2 flex flex-col gap-1">
-                                    <label className="text-sm font-semibold text-slate-600">Address</label>
-                                    <textarea rows={2} defaultValue={student?.home_address} className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    <label className="text-sm font-semibold text-slate-600">
+                                        Address
+                                    </label>
+                                    <textarea
+                                        rows={2}
+                                        defaultValue={student?.home_address}
+                                        className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                                    />
                                 </div>
-
                                 <div className="md:col-span-2 flex justify-end gap-3 mt-4">
-                                    <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-md">Cancel</button>
-                                    <button type="submit" className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md shadow-md">Update Profile</button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsModalOpen(false)}
+                                        className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-md"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        className="px-6  py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md shadow-md"
+                                    >
+                                        Update Profile
+                                    </button>
                                 </div>
                             </form>
                         </div>
