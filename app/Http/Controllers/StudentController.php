@@ -17,19 +17,42 @@ class StudentController extends Controller
         // $student = Student::with(['user', 'parent'])->first();
         $student = StudentModel::with([
             'user',
-            'parentChildren.parent.user'
+            'parentChildren.parent.user',
         ])->first();
 
         if (!$student) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'No student data found in database.'
+                'message' => 'No student data found in database.',
             ], 404);
         }
 
         return response()->json([
             'status' => 'success',
-            'data' => $student
+            'data' => $student,
+        ]);
+    }
+    public function updateProfile(Request $request)
+    {
+        // Gunakan StudentModel, bukan Student
+        $student = StudentModel::query()->where('id', 1)->first();
+
+        if (!$student) {
+            return response()->json(['status' => 'error', 'message' => 'Data tidak ditemukan'], 404);
+        }
+
+        // Ambil data dari request yang sesuai dengan $fillable di model
+        $student->update($request->only([
+            'full_name',
+            'email',
+            'phone_number',
+            'date_of_birth',
+            'home_address',
+        ]));
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $student,
         ]);
     }
 }

@@ -65,7 +65,47 @@ export default function StudentProfile() {
               .join("")
               .toUpperCase()
         : "AS";
+    const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
 
+        // Mengambil data dari form
+        const formData = new FormData(e.currentTarget);
+        const data = {
+            full_name: formData.get("full_name"),
+            email: formData.get("email"),
+            phone_number: formData.get("phone_number"),
+            date_of_birth: formData.get("date_of_birth"),
+            home_address: formData.get("home_address"),
+        };
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/student/profile/update",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                    },
+                    body: JSON.stringify(data),
+                },
+            );
+
+            const res = await response.json();
+
+            if (res.status === "success") {
+                // Update tampilan secara realtime tanpa refresh
+                setStudent(res.data);
+                setIsModalOpen(false);
+                alert("Profile berhasil diperbarui!");
+            } else {
+                alert("Gagal memperbarui: " + res.message);
+            }
+        } catch (err) {
+            console.error("Error update:", err);
+            alert("Terjadi kesalahan koneksi ke server.");
+        }
+    };
     return (
         <DashboardLayout
             role="student"
@@ -219,12 +259,16 @@ export default function StudentProfile() {
                                 </button>
                             </div>
 
-                            <form className="p-6 grid md:grid-cols-2 gap-4 text-left">
+                            <form
+                                onSubmit={handleUpdate}
+                                className="p-6 grid md:grid-cols-2 gap-4 text-left"
+                            >
                                 <div className="flex flex-col gap-1">
                                     <label className="text-sm font-semibold text-slate-600">
                                         Full Name
                                     </label>
                                     <input
+                                        name="full_name" // TAMBAHKAN NAME
                                         type="text"
                                         defaultValue={student?.full_name}
                                         className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -235,6 +279,7 @@ export default function StudentProfile() {
                                         Email
                                     </label>
                                     <input
+                                        name="email" // TAMBAHKAN NAME
                                         type="email"
                                         defaultValue={student?.email}
                                         className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -245,6 +290,7 @@ export default function StudentProfile() {
                                         Phone
                                     </label>
                                     <input
+                                        name="phone_number" // TAMBAHKAN NAME
                                         type="text"
                                         defaultValue={student?.phone_number}
                                         className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -255,8 +301,8 @@ export default function StudentProfile() {
                                         Date of Birth
                                     </label>
                                     <input
+                                        name="date_of_birth" // TAMBAHKAN NAME
                                         type="date"
-                                        name="date_of_birth"
                                         defaultValue={
                                             student?.date_of_birth
                                                 ? student.date_of_birth.split(
@@ -266,17 +312,20 @@ export default function StudentProfile() {
                                         }
                                         className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
                                     />
-                                </div>{" "}
+                                </div>
                                 <div className="md:col-span-2 flex flex-col gap-1">
                                     <label className="text-sm font-semibold text-slate-600">
                                         Address
                                     </label>
                                     <textarea
+                                        name="home_address" // TAMBAHKAN NAME
                                         rows={2}
                                         defaultValue={student?.home_address}
                                         className="border border-slate-300 rounded-md p-2 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
                                     />
                                 </div>
+
+                                {/* Button tetap sama */}
                                 <div className="md:col-span-2 flex justify-end gap-3 mt-4">
                                     <button
                                         type="button"
@@ -287,7 +336,7 @@ export default function StudentProfile() {
                                     </button>
                                     <button
                                         type="submit"
-                                        className="px-6  py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md shadow-md"
+                                        className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md shadow-md"
                                     >
                                         Update Profile
                                     </button>
