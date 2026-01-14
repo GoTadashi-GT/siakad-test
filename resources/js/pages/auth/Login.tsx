@@ -22,7 +22,6 @@ const roleUrls: Record<Role, string> = {
     admin: "/admin/dashboard",
 };
 
-
 export default function Login() {
     const [selectedRole, setSelectedRole] = useState<Role>("student");
     const [showPassword, setShowPassword] = useState(false);
@@ -30,18 +29,16 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm({
-        login: '',
-        password: '',
+        login: "",
+        password: "",
     });
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
             console.log(roleUrls[selectedRole]);
-            console.log('data:\n', data);
-            console.log('selectedRole:\n', selectedRole);
             // router.visit(roleUrls[selectedRole]); // HANYA Redirect Berdasarkan Role (tanpa data sensitif)
-            
+
             // Inertia way - 1st option
             // post('/login');
 
@@ -50,11 +47,11 @@ export default function Login() {
             //     role: selectedRole,
             // });
 
-            const res = await fetch('/api/login', {
-                method: 'POST',
+            const res = await fetch("/api/login", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
                 },
                 body: JSON.stringify({
                     login: data.login,
@@ -65,17 +62,19 @@ export default function Login() {
 
             if (!res.ok) {
                 const err = await res.json();
-                setError(err.message ?? 'Login failed');
-                return; 
+                setError(err.message ?? "Login failed");
+                return;
             }
-            
+
             const json = await res.json();
-            console.log('json:\n', json);
+            localStorage.setItem("auth_token", json.token);
+            localStorage.setItem("user_role", json.role);
+            localStorage.setItem("user_email", json.email);
 
             router.visit(json.redirect_url);
         } catch (error) {
-            console.error('Login failed:', error);
-            setError('Login failed');
+            console.error("Login failed:", error);
+            setError("Login failed");
         } finally {
             setLoading(false);
         }
@@ -119,7 +118,10 @@ export default function Login() {
                 <div className="relative w-full max-w-md animate-slide-up">
                     {/* Logo */}
                     <div className="text-center mb-8">
-                        <Link href="/" className="inline-flex items-center gap-3">
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-3"
+                        >
                             <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg animate-pulse-glow">
                                 <svg
                                     className="w-8 h-8 text-primary-600"
@@ -160,14 +162,14 @@ export default function Login() {
                                 <div className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600">
                                     {error}
                                 </div>
-                            )}  
-                            
+                            )}
+
                             {loading && (
                                 <div className="flex items-center justify-center">
                                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500" />
                                 </div>
                             )}
-                            
+
                             {/* Role Selector */}
                             <div>
                                 <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -301,7 +303,9 @@ export default function Login() {
                                         type="text"
                                         name="login"
                                         value={data.login}
-                                        onChange={(e) => setData('login', e.target.value)}
+                                        onChange={(e) =>
+                                            setData("login", e.target.value)
+                                        }
                                         className="input input-with-icon"
                                         placeholder="Enter your email or username"
                                         required
@@ -334,7 +338,9 @@ export default function Login() {
                                         }
                                         name="password"
                                         value={data.password}
-                                        onChange={(e) => setData('password', e.target.value)}
+                                        onChange={(e) =>
+                                            setData("password", e.target.value)
+                                        }
                                         className="input input-with-icon pr-12"
                                         placeholder="Enter your password"
                                         required
@@ -424,7 +430,7 @@ export default function Login() {
                                         d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
                                     />
                                 </svg>
-                                {loading ? 'Signing in...' : 'Sign In'}
+                                {loading ? "Signing in..." : "Sign In"}
                             </button>
                         </form>
 

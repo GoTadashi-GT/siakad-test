@@ -36,12 +36,11 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login success',
             'token'   => $token,
-            // 'user'    => [
-            //     'id'       => $user->id,
-            //     'username' => $user->username,
-            //     'email'    => $user->email,
-            //     'role'     => $user->role,
-            // ],
+            'user'    => [
+                'username' => $user->username,
+                'email'    => $user->email,
+                'role'     => $user->role,
+            ],
             'redirect_url' => '/' . $user->role . '/dashboard'
         ]);
     }
@@ -49,6 +48,7 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $request->user()->tokens()->delete();
+        $request->user()->currentAccessToken()->delete();
 
         return response()->json([
             'message' => 'Logout success'
