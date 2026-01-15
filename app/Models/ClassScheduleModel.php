@@ -55,10 +55,6 @@ class ClassScheduleModel extends Model
     /**
      * Jadwal milik satu ClassDetail.
      */
-    public function classDetail()
-    {
-        return $this->belongsTo(ClassDetailModel::class, 'class_detail_id');
-    }
 
     /**
      * Mata pelajaran.
