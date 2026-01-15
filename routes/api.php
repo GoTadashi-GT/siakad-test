@@ -15,6 +15,7 @@ Route::prefix('student')->group(
     function () {
         Route::get('/profile', [StudentController::class, 'getProfile']);
         // Route::get('/grades', [GradesController::class, 'get_my_grades']);
+        Route::post('/profile/update', [StudentController::class, 'updateProfile']); // Route update data
     }
 );
 
