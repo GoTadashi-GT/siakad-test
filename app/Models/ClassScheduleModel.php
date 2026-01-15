@@ -68,6 +68,11 @@ class ClassScheduleModel extends Model
         return $this->belongsTo(SubjectModel::class, 'subject_id');
     }
 
+    public function class_detail()
+    {
+        return $this->belongsTo(ClassDetailModel::class, 'class_detail_id');
+    }
+
     /**
      * Guru pengajar.
      */

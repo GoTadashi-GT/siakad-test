@@ -61,12 +61,12 @@ export default function StudentSchedule() {
 
     // Fungsi helper untuk mencocokkan data API dengan Grid Tabel
     const getSlotData = (day: string, timeRange: string) => {
-        const startTimeLabel = timeRange.split(" - ")[0]; // Ambil "07:30"
+        const startTimeLabel = timeRange.split(" - ")[0];
 
         return schedules.find((item) => {
             // Cocokkan hari (case-insensitive)
             const matchDay = item.day.toLowerCase() === day.toLowerCase();
-            // Cocokkan jam mulai (start_time di Laravel biasanya "07:30:00")
+            // Cocokkan jam mulai
             const matchTime = item.start_time.startsWith(startTimeLabel);
 
             return matchDay && matchTime;
@@ -126,10 +126,11 @@ export default function StudentSchedule() {
                                                             </p>
                                                             <p className="text-xs text-slate-500">
                                                                 {slot.teacher
-                                                                    ?.name ||
+                                                                    ?.full_name ||
                                                                     "Teacher"}
                                                             </p>
-                                                            <p className="text-xs text-slate-400">
+                                                            <p className="text-[10px] text-primary-400 mt-1">
+                                                                {/* Mengambil room_name dari class_detail */}
                                                                 Room{" "}
                                                                 {slot
                                                                     .class_detail
@@ -138,7 +139,7 @@ export default function StudentSchedule() {
                                                             </p>
                                                         </div>
                                                     ) : (
-                                                        <div className="p-2 bg-slate-50 rounded-lg text-center text-slate-400">
+                                                        <div className="p-2 text-center text-slate-300">
                                                             -
                                                         </div>
                                                     )}

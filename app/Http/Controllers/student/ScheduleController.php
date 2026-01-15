@@ -11,7 +11,7 @@ class ScheduleController extends Controller
     public function index()
     {
         // Mengambil jadwal + relasi subject, teacher, dan classDetail
-        $schedules = ClassScheduleModel::with(['subject', 'teacher'])->get();
+        $schedules = ClassScheduleModel::with(['subject', 'teacher', 'class_detail'])->get();
         return response()->json([
             'status' => 'success',
             'data' => $schedules,
