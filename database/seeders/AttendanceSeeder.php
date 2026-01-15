@@ -18,7 +18,7 @@ class AttendanceSeeder extends Seeder
     public function run(): void
     {
         //
-        AttendanceModel::create([
+        AttendanceModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
             'subject_id' => SubjectModel::first()->id,
             'student_id' => StudentModel::first()->id,

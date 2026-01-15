@@ -16,7 +16,7 @@ class ParentChildSeeder extends Seeder
     public function run(): void
     {
         //
-        ParentChildrenModel::create([
+        ParentChildrenModel::updateOrCreate([
             'parent_id' => ParentModel::first()->id,
             'student_id' => StudentModel::first()->id,
         ]);

@@ -17,7 +17,7 @@ class ClassScheduleSeeder extends Seeder
     public function run(): void
     {
         //
-        ClassScheduleModel::create([
+        ClassScheduleModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
             'subject_id' => SubjectModel::first()->id,
             'teacher_id' => TeacherModel::first()->id,

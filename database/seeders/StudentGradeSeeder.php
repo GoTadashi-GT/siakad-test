@@ -18,13 +18,65 @@ class StudentGradeSeeder extends Seeder
     public function run(): void
     {
         //
-        StudentGradeModel::create([
-            'student_id' => StudentModel::first()->id,
-            'teacher_id' => TeacherModel::first()->id,
-            'subject_id' => SubjectModel::first()->id,
-            'assignment_id' => AssignmentModel::first()->id,
-            'grade' => 88.50,
-        ]);
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
+                'grade' => 88.50,
+            ],
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 2')->first()->id,
+                'grade' => 90.00,
+            ]
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Pekerjaan Rumah 1')->first()->id,
+                'grade' => 85.00,
+            ]
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
+                'grade' => 98.50,
+            ],
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 2')->first()->id,
+                'grade' => 96.00,
+            ]
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Pekerjaan Rumah 1')->first()->id,
+                'grade' => 100.00,
+            ]
+        );
 
         // Penggunaan Query Kompleks
         // StudentGrade::with([

@@ -17,13 +17,35 @@ class AssignmentSeeder extends Seeder
     public function run(): void
     {
         //
-        AssignmentModel::create([
+        AssignmentModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
             'subject_id' => SubjectModel::first()->id,
             'assigned_by' => TeacherModel::first()->id,
             'title' => 'Ulangan Harian 1',
             'description' => 'Bab 1',
             'type' => AssignmentModel::TYPE_EXAM,
+            'assigned_date' => now()->subDays(30),
+            'due_date' => now()->subDays(30)->addDays(7),
+        ]);
+
+        AssignmentModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'assigned_by' => TeacherModel::first()->id,
+            'title' => 'Ulangan Harian 2',
+            'description' => 'Bab 2',
+            'type' => AssignmentModel::TYPE_EXAM,
+            'assigned_date' => now(),
+            'due_date' => now()->addDays(7),
+        ]);
+
+        AssignmentModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'assigned_by' => TeacherModel::first()->id,
+            'title' => 'Pekerjaan Rumah 1',
+            'description' => 'Bab 3',
+            'type' => AssignmentModel::TYPE_HOMEWORK,
             'assigned_date' => now(),
             'due_date' => now()->addDays(7),
         ]);

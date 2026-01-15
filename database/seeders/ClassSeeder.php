@@ -14,10 +14,9 @@ class ClassSeeder extends Seeder
      */
     public function run(): void
     {
-        //
         $teacher = TeacherModel::first();
 
-        ClassModel::create([
+        ClassModel::updateOrCreate([
             'homeroom_teacher' => $teacher->id,
             'class_grade' => 'VII-A',
             'max_student_count' => 32,

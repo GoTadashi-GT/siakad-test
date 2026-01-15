@@ -15,8 +15,7 @@ class ClassStudentSeeder extends Seeder
      */
     public function run(): void
     {
-        //
-        ClassStudentModel::create([
+        ClassStudentModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
             'student_id' => StudentModel::first()->id,
         ]);

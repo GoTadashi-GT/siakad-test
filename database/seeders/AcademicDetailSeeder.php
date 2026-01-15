@@ -14,7 +14,7 @@ class AcademicDetailSeeder extends Seeder
     public function run(): void
     {
         //
-        AcademicDetailModel::create([
+        AcademicDetailModel::updateOrCreate([
             'academic_year' => 2024,
             'semester' => AcademicDetailModel::SEMESTER_ODD,
             'curriculum' => 'Kurikulum Merdeka',

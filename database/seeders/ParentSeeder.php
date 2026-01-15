@@ -15,20 +15,44 @@ class ParentSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::create([
-            'username' => 'parent1',
-            'email' => 'parent1@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'parent',
-        ]);
+        $user = User::updateOrCreate(
+            [
+                'username' => 'parent1',
+                'email' => 'parent1@example.com',
+                'password' => Hash::make('password'),
+                'role' => 'parent',
+            ],
+        );
 
-        ParentModel::create([
-            'user_id' => $user->id,
-            'full_name' => 'Ahmad Santoso',
-            'email' => 'parent1@example.com',
-            'gender' => 'm',
-            'phone_number' => '081298765432',
-            'home_address' => 'Jl. Merdeka No.1',
-        ]);
+        ParentModel::updateOrCreate(
+            [
+                'user_id' => $user->id,
+                'full_name' => 'Ahmad Santoso',
+                'email' => 'parent1@example.com',
+                'gender' => 'm',
+                'phone_number' => '081298765432',
+                'home_address' => 'Jl. Merdeka No.1',
+            ],
+        );
+
+        $user = User::updateOrCreate(
+            [
+                'username' => 'parent2',
+                'email' => 'parent2@example.com',
+                'password' => Hash::make('password'),
+                'role' => 'parent',
+            ]
+        );
+
+        ParentModel::updateOrCreate(
+            [
+                'user_id' => $user->id,
+                'full_name' => 'Siti Nurhaliza',
+                'email' => 'parent2@example.com',
+                'gender' => 'f',
+                'phone_number' => '081298765433',
+                'home_address' => 'Jl. Kemerdekaan No.2',
+            ]
+        );
     }
 }
