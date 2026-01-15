@@ -41,7 +41,6 @@ export default function StudentProfile() {
     const fetchProfileData = () => {
         const token = localStorage.getItem("auth_token");
         if (!token) {
-            console.error("Token tidak ditemukan!");
             setLoading(false);
             return;
         }
@@ -67,13 +66,13 @@ export default function StudentProfile() {
         const token = localStorage.getItem("auth_token");
         const formData = new FormData(e.currentTarget);
 
+        // HILANGKAN GUARDIAN_NAME DI SINI AGAR TIDAK ERROR 500
         const payload = {
             full_name: formData.get("full_name"),
             email: formData.get("email"),
             phone_number: formData.get("phone_number"),
             date_of_birth: formData.get("date_of_birth"),
             home_address: formData.get("home_address"),
-            guardian_name: formData.get("guardian_name"), // Field tambahan
         };
 
         try {
@@ -94,14 +93,17 @@ export default function StudentProfile() {
             if (response.ok) {
                 setStudent(res.data);
                 setIsModalOpen(false);
-                alert("Profile Updated!");
+                alert("Profile Updated Successfully!");
+            } else {
+                alert("Gagal update: " + (res.message || "Server Error"));
             }
         } catch (err) {
-            alert("Update failed!");
+            alert("Update failed! Please check your connection.");
         }
     };
 
-    if (loading) return <div className="p-20 text-center">Loading...</div>;
+    if (loading)
+        return <div className="p-20 text-center text-white">Loading...</div>;
 
     const initials =
         student?.full_name
@@ -122,9 +124,8 @@ export default function StudentProfile() {
             sidebarItems={sidebarItems}
         >
             <div className="space-y-6">
-                {/* BARIS ATAS: 2 KOLOM (Sesuai Gambar Kedua) */}
                 <div className="grid lg:grid-cols-3 gap-6">
-                    {/* Kolom Kiri: Avatar (Dark Card) */}
+                    {/* Kolom Kiri: Avatar */}
                     <Card className="lg:col-span-1 bg-[#1e293b] text-white border-none shadow-2xl p-10">
                         <div className="flex flex-col items-center text-center">
                             <div className="w-32 h-32 rounded-full bg-slate-200 flex items-center justify-center mb-6 border-4 border-slate-700 shadow-xl">
@@ -133,29 +134,30 @@ export default function StudentProfile() {
                                 </span>
                             </div>
                             <h2 className="text-2xl font-bold mb-1">
-                                {student?.full_name || "Loading Name..."}
+                                {student?.full_name || "Student Name"}
                             </h2>
                             <p className="text-slate-400 text-sm">
-                                Student ID: {student?.id || "1"}
+                                Student ID: {student?.id || "-"}
                             </p>
-                            <p className="text-slate-400 text-sm mb-8">
+
+                            {/* PERBAIKAN: USERNAME DINAMIS */}
+                            <p className="text-slate-500 text-sm mb-8">
                                 User:{" "}
                                 {student?.username ||
-                                    student?.full_name
-                                        ?.toLowerCase()
-                                        .replace(/\s/g, "") ||
+                                    student?.email?.split("@")[0] ||
                                     "user"}
                             </p>
+
                             <button
                                 onClick={() => setIsModalOpen(true)}
-                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition-all shadow-lg"
+                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20"
                             >
                                 Edit Profile
                             </button>
                         </div>
                     </Card>
 
-                    {/* Kolom Kanan: Detail Data (Dark Card dengan Border Bottom) */}
+                    {/* Kolom Kanan: Detail Data */}
                     <Card className="lg:col-span-2 bg-[#1e293b] text-white border-none shadow-2xl p-10">
                         <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
                             <ProfileField
@@ -174,9 +176,7 @@ export default function StudentProfile() {
                                 label="Date of Birth"
                                 value={
                                     student?.date_of_birth
-                                        ? new Date(
-                                              student.date_of_birth,
-                                          ).toLocaleDateString("id-ID")
+                                        ? student.date_of_birth.split("T")[0]
                                         : "-"
                                 }
                             />
@@ -189,7 +189,7 @@ export default function StudentProfile() {
                                 value={
                                     student?.guardian_name ||
                                     student?.parent?.full_name ||
-                                    student?.parent_name
+                                    "-"
                                 }
                                 isHighlight
                             />
@@ -197,9 +197,9 @@ export default function StudentProfile() {
                     </Card>
                 </div>
 
-                {/* BARIS BAWAH: ACADEMIC INFO */}
+                {/* Academic Stats */}
                 <Card className="bg-[#1e293b] border-none shadow-2xl p-8">
-                    <h3 className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-6">
+                    <h3 className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-6">
                         Academic Information
                     </h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -227,10 +227,10 @@ export default function StudentProfile() {
                 </Card>
             </div>
 
-            {/* MODAL EDIT LENGKAP */}
+            {/* MODAL EDIT (Tanpa Guardian agar tidak error) */}
             {isModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                    <div className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl">
+                    <div className="bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl">
                         <div className="p-6 border-b flex justify-between items-center bg-slate-50">
                             <h2 className="text-xl font-bold text-slate-800">
                                 Update Profile
@@ -242,58 +242,60 @@ export default function StudentProfile() {
                                 &times;
                             </button>
                         </div>
-                        <form
-                            onSubmit={handleUpdate}
-                            className="p-8 grid md:grid-cols-2 gap-6"
-                        >
-                            <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
-                                    Full Name
-                                </label>
-                                <input
-                                    name="full_name"
-                                    type="text"
-                                    defaultValue={student?.full_name}
-                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
-                                />
+                        <form onSubmit={handleUpdate} className="p-8 space-y-5">
+                            <div className="grid md:grid-cols-2 gap-5">
+                                <div className="space-y-1">
+                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                        Full Name
+                                    </label>
+                                    <input
+                                        name="full_name"
+                                        type="text"
+                                        defaultValue={student?.full_name}
+                                        className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                        Email
+                                    </label>
+                                    <input
+                                        name="email"
+                                        type="email"
+                                        defaultValue={student?.email}
+                                        className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                        Phone Number
+                                    </label>
+                                    <input
+                                        name="phone_number"
+                                        type="text"
+                                        defaultValue={student?.phone_number}
+                                        className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                        Date of Birth
+                                    </label>
+                                    <input
+                                        name="date_of_birth"
+                                        type="date"
+                                        defaultValue={
+                                            student?.date_of_birth
+                                                ? student.date_of_birth.split(
+                                                      "T",
+                                                  )[0]
+                                                : ""
+                                        }
+                                        className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                    />
+                                </div>
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
-                                    Email
-                                </label>
-                                <input
-                                    name="email"
-                                    type="email"
-                                    defaultValue={student?.email}
-                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
-                                />
-                            </div>
-                            <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
-                                    Phone Number
-                                </label>
-                                <input
-                                    name="phone_number"
-                                    type="text"
-                                    defaultValue={student?.phone_number}
-                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
-                                />
-                            </div>
-                            <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
-                                    Parent/Guardian
-                                </label>
-                                <input
-                                    name="guardian_name"
-                                    type="text"
-                                    defaultValue={
-                                        student?.guardian_name ||
-                                        student?.parent?.name
-                                    }
-                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
-                                />
-                            </div>
-                            <div className="md:col-span-2 space-y-1">
                                 <label className="text-xs font-bold text-slate-500 uppercase">
                                     Home Address
                                 </label>
@@ -304,7 +306,7 @@ export default function StudentProfile() {
                                     rows={2}
                                 />
                             </div>
-                            <div className="md:col-span-2 flex justify-end gap-4 mt-4">
+                            <div className="flex justify-end gap-4 mt-4">
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
@@ -314,7 +316,7 @@ export default function StudentProfile() {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-10 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-200"
+                                    className="px-10 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all"
                                 >
                                     Save Changes
                                 </button>
@@ -327,7 +329,7 @@ export default function StudentProfile() {
     );
 }
 
-// Komponen Kecil untuk Baris Data (Sesuai Gambar: Label di atas, Value di bawah dengan border-bottom)
+// Komponen Pendukung
 function ProfileField({
     label,
     value,
@@ -343,7 +345,7 @@ function ProfileField({
                 {label}
             </p>
             <p
-                className={`text-lg font-medium ${isHighlight ? "text-blue-400 font-bold" : "text-slate-200"}`}
+                className={`text-lg ${isHighlight ? "text-blue-400 font-bold" : "text-slate-200"}`}
             >
                 {value || "-"}
             </p>

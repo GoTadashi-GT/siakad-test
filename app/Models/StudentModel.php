@@ -27,6 +27,7 @@ class StudentModel extends Model
         'phone_number',
         'home_address',
         'entry_year',
+        'guardian_name',
     ];
 
     /**

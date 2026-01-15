@@ -39,36 +39,34 @@ class StudentController extends Controller
     /**
      * Update student profile data for the logged in user.
      */
-    public function updateProfile(Request $request): JsonResponse
+    public function update(Request $request)
     {
-        // 1. Ambil ID user yang login agar tidak mengupdate ID 1 milik orang lain
-        $user = Auth::user();
+        // Ambil user yang sedang login
+        $user = $request->user();
 
-        // 2. Cari data student milik user tersebut
+        // Cari data student berdasarkan user_id
         $student = StudentModel::where('user_id', $user->id)->first();
 
         if (!$student) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Data tidak ditemukan',
-            ], 404);
+            return response()->json(['message' => 'Student not found'], 404);
         }
 
-        // 3. Update data sesuai request
-        $student->update($request->only([
-            'full_name',
-            'phone_number',
-            'date_of_birth',
-            'home_address',
-        ]));
+        // Validasi data yang masuk
+        $validated = $request->validate([
+            'full_name'    => 'required|string|max:255',
+            'email'        => 'required|email|unique:student,email,' . $student->id,
+            'phone_number' => 'nullable|string|max:20',
+            'home_address' => 'nullable|string',
+            'date_of_birth' => 'nullable|date',
+        ]);
 
-        // Catatan: Jika email ada di tabel 'users', kamu perlu update model User secara terpisah.
-        // Jika email ada di tabel 'students', biarkan seperti di atas.
+        // Update data
+        $student->update($validated);
 
         return response()->json([
             'status' => 'success',
             'message' => 'Profile updated successfully',
-            'data' => $student,
+            'data'   => $student,
         ]);
     }
 }
