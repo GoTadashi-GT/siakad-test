@@ -19,5 +19,7 @@ Route::prefix('student')->group(
 
         Route::middleware('auth:sanctum')->get('/grades', [GradesController::class, 'get_my_grades']);
         Route::get('/schedule', [ScheduleController::class, 'index']);
+
+        Route::middleware('auth:sanctum')->get('/grades', [GradesController::class, 'get_my_grades']);
     }
 );
