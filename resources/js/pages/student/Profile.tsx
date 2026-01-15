@@ -35,11 +35,13 @@ export default function StudentProfile() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     useEffect(() => {
-        const token = localStorage.getItem("auth_token");
+        fetchProfileData();
+    }, []);
 
-        // Jika token tidak ada, langsung stop loading dan beri pesan
+    const fetchProfileData = () => {
+        const token = localStorage.getItem("auth_token");
         if (!token) {
-            console.error("Token tidak ditemukan di LocalStorage!");
+            console.error("Token tidak ditemukan!");
             setLoading(false);
             return;
         }
@@ -50,49 +52,19 @@ export default function StudentProfile() {
                 Accept: "application/json",
             },
         })
+            .then((res) => res.json())
             .then((res) => {
-                if (res.status === 401) throw new Error("Unauthenticated");
-                return res.json();
-            })
-            .then((res) => {
-                console.log("Raw Response dari Laravel:", res);
-                // Menyesuaikan struktur data Alexa Johnson
-                if (res.status === "success" && res.data) {
-                    setStudent(res.data);
-                } else if (res.full_name) {
-                    // Backup jika response langsung object student
-                    setStudent(res);
+                if (res.status === "success" || res.data) {
+                    setStudent(res.data || res);
                 }
                 setLoading(false);
             })
-            .catch((err) => {
-                console.error("Fetch Error:", err.message);
-                setLoading(false);
-            });
-    }, []);
-
-    if (loading)
-        return (
-            <div className="p-20 text-center flex flex-col items-center gap-4">
-                <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                <p className="text-slate-500 font-medium">
-                    Loading Alexa's Profile...
-                </p>
-            </div>
-        );
-
-    // Hitung Inisial (Contoh: Alexa Johnson -> AJ)
-    const initials = student?.full_name
-        ? student.full_name
-              .split(" ")
-              .map((n: string) => n[0])
-              .join("")
-              .toUpperCase()
-        : "??";
+            .catch(() => setLoading(false));
+    };
 
     const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("auth_token");
         const formData = new FormData(e.currentTarget);
 
         const payload = {
@@ -101,6 +73,7 @@ export default function StudentProfile() {
             phone_number: formData.get("phone_number"),
             date_of_birth: formData.get("date_of_birth"),
             home_address: formData.get("home_address"),
+            guardian_name: formData.get("guardian_name"), // Field tambahan
         };
 
         try {
@@ -110,201 +83,274 @@ export default function StudentProfile() {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
-                        Accept: "application/json",
                         Authorization: `Bearer ${token}`,
+                        Accept: "application/json",
                     },
                     body: JSON.stringify(payload),
                 },
             );
 
             const res = await response.json();
-            if (res.status === "success") {
+            if (response.ok) {
                 setStudent(res.data);
                 setIsModalOpen(false);
-                alert("Profile Updated Successfully!");
+                alert("Profile Updated!");
             }
         } catch (err) {
-            alert("Update failed. Check console for details.");
+            alert("Update failed!");
         }
     };
+
+    if (loading) return <div className="p-20 text-center">Loading...</div>;
+
+    const initials =
+        student?.full_name
+            ?.split(" ")
+            .map((n: any) => n[0])
+            .join("")
+            .toUpperCase() || "??";
 
     return (
         <DashboardLayout
             role="student"
             roleLabel="Student Portal"
             userInitials={initials}
-            userName={student?.full_name || "Guest Student"}
-            userRole={`Student - Entry Year ${student?.entry_year || "N/A"}`}
+            userName={student?.full_name || "Guest"}
+            userRole={`Student ID: ${student?.id || "-"}`}
             pageTitle="Profile"
             pageSubtitle="View and manage your profile information"
             sidebarItems={sidebarItems}
         >
-            <div className="grid lg:grid-cols-3 gap-6 relative">
-                <Card className="lg:col-span-1">
-                    <div className="flex flex-col items-center text-center">
-                        <div className="w-32 h-32 rounded-full bg-blue-100 flex items-center justify-center mb-4 border-4 border-white shadow-sm">
-                            <span className="text-4xl font-bold text-blue-600">
-                                {initials}
-                            </span>
+            <div className="space-y-6">
+                {/* BARIS ATAS: 2 KOLOM (Sesuai Gambar Kedua) */}
+                <div className="grid lg:grid-cols-3 gap-6">
+                    {/* Kolom Kiri: Avatar (Dark Card) */}
+                    <Card className="lg:col-span-1 bg-[#1e293b] text-white border-none shadow-2xl p-10">
+                        <div className="flex flex-col items-center text-center">
+                            <div className="w-32 h-32 rounded-full bg-slate-200 flex items-center justify-center mb-6 border-4 border-slate-700 shadow-xl">
+                                <span className="text-4xl font-bold text-slate-800">
+                                    {initials}
+                                </span>
+                            </div>
+                            <h2 className="text-2xl font-bold mb-1">
+                                {student?.full_name || "Loading Name..."}
+                            </h2>
+                            <p className="text-slate-400 text-sm">
+                                Student ID: {student?.id || "1"}
+                            </p>
+                            <p className="text-slate-400 text-sm mb-8">
+                                User:{" "}
+                                {student?.username ||
+                                    student?.full_name
+                                        ?.toLowerCase()
+                                        .replace(/\s/g, "") ||
+                                    "user"}
+                            </p>
+                            <button
+                                onClick={() => setIsModalOpen(true)}
+                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition-all shadow-lg"
+                            >
+                                Edit Profile
+                            </button>
                         </div>
-                        <h2 className="text-xl font-bold text-slate-800">
-                            {student?.full_name || "Name Not Set"}
-                        </h2>
-                        <p className="text-slate-500 text-sm">
-                            Student ID: {student?.id || "-"}
-                        </p>
-                        <div className="mt-2 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full uppercase">
-                            Active Student
-                        </div>
-                        <button
-                            onClick={() => setIsModalOpen(true)}
-                            className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all font-semibold shadow-md"
-                        >
-                            Edit Profile
-                        </button>
-                    </div>
-                </Card>
+                    </Card>
 
-                <Card className="lg:col-span-2">
-                    <h3 className="text-lg font-bold text-slate-800 mb-4 border-b pb-2">
-                        Personal Information
-                    </h3>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Full Name
-                            </label>
-                            <p className="font-semibold text-slate-700 text-lg">
-                                {student?.full_name || "-"}
-                            </p>
+                    {/* Kolom Kanan: Detail Data (Dark Card dengan Border Bottom) */}
+                    <Card className="lg:col-span-2 bg-[#1e293b] text-white border-none shadow-2xl p-10">
+                        <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+                            <ProfileField
+                                label="Full Name"
+                                value={student?.full_name}
+                            />
+                            <ProfileField
+                                label="Email"
+                                value={student?.email}
+                            />
+                            <ProfileField
+                                label="Phone"
+                                value={student?.phone_number}
+                            />
+                            <ProfileField
+                                label="Date of Birth"
+                                value={
+                                    student?.date_of_birth
+                                        ? new Date(
+                                              student.date_of_birth,
+                                          ).toLocaleDateString("id-ID")
+                                        : "-"
+                                }
+                            />
+                            <ProfileField
+                                label="Address"
+                                value={student?.home_address}
+                            />
+                            <ProfileField
+                                label="Parent/Guardian"
+                                value={
+                                    student?.guardian_name ||
+                                    student?.parent?.full_name ||
+                                    student?.parent_name
+                                }
+                                isHighlight
+                            />
                         </div>
-                        <div>
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Email Address
-                            </label>
-                            <p className="font-semibold text-slate-700 text-lg">
-                                {student?.email || "-"}
-                            </p>
-                        </div>
-                        <div>
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Phone Number
-                            </label>
-                            <p className="font-semibold text-slate-700 text-lg">
-                                {student?.phone_number || "-"}
-                            </p>
-                        </div>
-                        <div>
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Date of Birth
-                            </label>
-                            <p className="font-semibold text-slate-700 text-lg">
-                                {student?.date_of_birth
-                                    ? student.date_of_birth.split("T")[0]
-                                    : "-"}
-                            </p>
-                        </div>
-                        <div className="md:col-span-2">
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Home Address
-                            </label>
-                            <p className="font-semibold text-slate-700 text-lg leading-relaxed">
-                                {student?.home_address || "-"}
-                            </p>
-                        </div>
-                    </div>
-                </Card>
+                    </Card>
+                </div>
 
-                <Card className="lg:col-span-3">
-                    <h3 className="text-lg font-bold text-slate-800 mb-4">
-                        Academic Summary
+                {/* BARIS BAWAH: ACADEMIC INFO */}
+                <Card className="bg-[#1e293b] border-none shadow-2xl p-8">
+                    <h3 className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-6">
+                        Academic Information
                     </h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <AcademicStat label="GPA" value="3.75" color="blue" />
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <AcademicStat
+                            label="Current GPA"
+                            value="3.75"
+                            color="text-blue-400"
+                        />
                         <AcademicStat
                             label="Attendance"
                             value="95%"
-                            color="green"
+                            color="text-green-400"
                         />
                         <AcademicStat
-                            label="Class ID"
-                            value={`#${student?.class_id || "N/A"}`}
-                            color="amber"
+                            label="Class Rank"
+                            value="#3"
+                            color="text-amber-400"
                         />
                         <AcademicStat
-                            label="Entry Year"
-                            value={student?.entry_year || "-"}
-                            color="purple"
+                            label="Enrolled Since"
+                            value={student?.entry_year || "2022"}
+                            color="text-purple-400"
                         />
                     </div>
                 </Card>
+            </div>
 
-                {/* MODAL EDIT */}
-                {isModalOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-                        <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl animate-in fade-in zoom-in duration-200">
-                            <div className="p-6 border-b flex justify-between items-center bg-slate-50 rounded-t-2xl">
-                                <h2 className="text-xl font-bold text-slate-800">
-                                    Update Profile
-                                </h2>
+            {/* MODAL EDIT LENGKAP */}
+            {isModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+                    <div className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="p-6 border-b flex justify-between items-center bg-slate-50">
+                            <h2 className="text-xl font-bold text-slate-800">
+                                Update Profile
+                            </h2>
+                            <button
+                                onClick={() => setIsModalOpen(false)}
+                                className="text-slate-400 hover:text-slate-600 text-2xl"
+                            >
+                                &times;
+                            </button>
+                        </div>
+                        <form
+                            onSubmit={handleUpdate}
+                            className="p-8 grid md:grid-cols-2 gap-6"
+                        >
+                            <div className="space-y-1">
+                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                    Full Name
+                                </label>
+                                <input
+                                    name="full_name"
+                                    type="text"
+                                    defaultValue={student?.full_name}
+                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-1">
+                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                    Email
+                                </label>
+                                <input
+                                    name="email"
+                                    type="email"
+                                    defaultValue={student?.email}
+                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-1">
+                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                    Phone Number
+                                </label>
+                                <input
+                                    name="phone_number"
+                                    type="text"
+                                    defaultValue={student?.phone_number}
+                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="space-y-1">
+                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                    Parent/Guardian
+                                </label>
+                                <input
+                                    name="guardian_name"
+                                    type="text"
+                                    defaultValue={
+                                        student?.guardian_name ||
+                                        student?.parent?.name
+                                    }
+                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                />
+                            </div>
+                            <div className="md:col-span-2 space-y-1">
+                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                    Home Address
+                                </label>
+                                <textarea
+                                    name="home_address"
+                                    defaultValue={student?.home_address}
+                                    className="w-full border-b-2 border-slate-200 py-2 focus:border-blue-500 outline-none transition-all"
+                                    rows={2}
+                                />
+                            </div>
+                            <div className="md:col-span-2 flex justify-end gap-4 mt-4">
                                 <button
+                                    type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="text-slate-400 hover:text-slate-600 text-3xl"
+                                    className="px-6 py-2 text-slate-400 font-bold"
                                 >
-                                    &times;
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="px-10 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-200"
+                                >
+                                    Save Changes
                                 </button>
                             </div>
-                            <form
-                                onSubmit={handleUpdate}
-                                className="p-6 grid md:grid-cols-2 gap-5"
-                            >
-                                <div className="space-y-1">
-                                    <label className="text-sm font-bold text-slate-600">
-                                        Full Name
-                                    </label>
-                                    <input
-                                        name="full_name"
-                                        type="text"
-                                        defaultValue={student?.full_name}
-                                        className="w-full border-2 border-slate-100 p-2.5 rounded-xl focus:border-blue-500 outline-none transition-all"
-                                    />
-                                </div>
-                                <div className="space-y-1">
-                                    <label className="text-sm font-bold text-slate-600">
-                                        Email
-                                    </label>
-                                    <input
-                                        name="email"
-                                        type="email"
-                                        defaultValue={student?.email}
-                                        className="w-full border-2 border-slate-100 p-2.5 rounded-xl focus:border-blue-500 outline-none transition-all"
-                                    />
-                                </div>
-                                <div className="md:col-span-2 flex justify-end gap-3 mt-4">
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsModalOpen(false)}
-                                        className="px-6 py-2 text-slate-500 font-bold"
-                                    >
-                                        Cancel
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        className="px-8 py-2 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-200"
-                                    >
-                                        Save Changes
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                        </form>
                     </div>
-                )}
-            </div>
+                </div>
+            )}
         </DashboardLayout>
     );
 }
 
-// Helper component untuk statistik agar kode lebih bersih
+// Komponen Kecil untuk Baris Data (Sesuai Gambar: Label di atas, Value di bawah dengan border-bottom)
+function ProfileField({
+    label,
+    value,
+    isHighlight,
+}: {
+    label: string;
+    value: any;
+    isHighlight?: boolean;
+}) {
+    return (
+        <div className="border-b border-slate-700 pb-2">
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-tighter mb-1">
+                {label}
+            </p>
+            <p
+                className={`text-lg font-medium ${isHighlight ? "text-blue-400 font-bold" : "text-slate-200"}`}
+            >
+                {value || "-"}
+            </p>
+        </div>
+    );
+}
+
 function AcademicStat({
     label,
     value,
@@ -314,18 +360,12 @@ function AcademicStat({
     value: string;
     color: string;
 }) {
-    const colors: any = {
-        blue: "bg-blue-50 border-blue-100 text-blue-800",
-        green: "bg-green-50 border-green-100 text-green-800",
-        amber: "bg-amber-50 border-amber-100 text-amber-800",
-        purple: "bg-purple-50 border-purple-100 text-purple-800",
-    };
     return (
-        <div className={`p-5 rounded-2xl border ${colors[color]}`}>
-            <p className="text-xs font-black uppercase opacity-60 mb-1">
+        <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50">
+            <p className="text-[10px] font-black uppercase text-slate-500 mb-1">
                 {label}
             </p>
-            <p className="text-3xl font-black">{value}</p>
+            <p className={`text-3xl font-black ${color}`}>{value}</p>
         </div>
     );
 }
