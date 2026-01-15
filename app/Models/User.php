@@ -8,7 +8,8 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, Notifiable;
+    use HasApiTokens;
+    use Notifiable;
 
     protected $fillable = [
         'username',
@@ -20,4 +21,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
     ];
+    public function student()
+    {
+        return $this->hasOne(StudentModel::class, 'user_id');
+    }
 }
