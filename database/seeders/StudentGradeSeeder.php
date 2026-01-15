@@ -22,7 +22,7 @@ class StudentGradeSeeder extends Seeder
             [
                 'student_id' => StudentModel::first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
                 'grade' => 88.50,
             ],
@@ -32,7 +32,7 @@ class StudentGradeSeeder extends Seeder
             [
                 'student_id' => StudentModel::first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 2')->first()->id,
                 'grade' => 90.00,
             ]
@@ -42,7 +42,7 @@ class StudentGradeSeeder extends Seeder
             [
                 'student_id' => StudentModel::first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Pekerjaan Rumah 1')->first()->id,
                 'grade' => 85.00,
             ]
@@ -50,9 +50,19 @@ class StudentGradeSeeder extends Seeder
 
         StudentGradeModel::updateOrCreate(
             [
+                'student_id' => StudentModel::first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Ilmu Pengetahuan Alam')->first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
+                'grade' => 88.50,
+            ],
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
                 'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
                 'grade' => 98.50,
             ],
@@ -62,7 +72,7 @@ class StudentGradeSeeder extends Seeder
             [
                 'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 2')->first()->id,
                 'grade' => 96.00,
             ]
@@ -72,10 +82,20 @@ class StudentGradeSeeder extends Seeder
             [
                 'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
                 'teacher_id' => TeacherModel::first()->id,
-                'subject_id' => SubjectModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
                 'assignment_id' => AssignmentModel::where('title', 'Pekerjaan Rumah 1')->first()->id,
                 'grade' => 100.00,
             ]
+        );
+
+        StudentGradeModel::updateOrCreate(
+            [
+                'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+                'teacher_id' => TeacherModel::first()->id,
+                'subject_id' => SubjectModel::where('name', 'Ilmu Pengetahuan Alam')->first()->id,
+                'assignment_id' => AssignmentModel::where('title', 'Ulangan Harian 1')->first()->id,
+                'grade' => 88.50,
+            ],
         );
 
         // Penggunaan Query Kompleks

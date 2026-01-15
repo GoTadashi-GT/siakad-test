@@ -17,7 +17,12 @@ class ClassStudentSeeder extends Seeder
     {
         ClassStudentModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
-            'student_id' => StudentModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+        ]);
+
+        ClassStudentModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
         ]);
     }
 }
