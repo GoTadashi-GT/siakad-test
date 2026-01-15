@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import DashboardLayout from "../../components/layouts/DashboardLayout.tsx";
 import { Card, Badge } from "../../components/ui/index.tsx";
 import {
@@ -30,69 +30,49 @@ const sidebarItems = [
 ];
 
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-
-const scheduleData = [
-    {
-        day: "Monday",
-        slots: [
-            {
-                time: "07:30 - 08:30",
-                subject: "Mathematics",
-                teacher: "Mrs. Siti Amanah",
-                room: "301",
-            },
-            {
-                time: "08:45 - 09:45",
-                subject: "Physics",
-                teacher: "Mr. Budi Hartono",
-                room: "Lab 2",
-            },
-            {
-                time: "10:00 - 11:00",
-                subject: "Chemistry",
-                teacher: "Mrs. Dewi Lestari",
-                room: "Lab 1",
-            },
-            {
-                time: "11:15 - 12:15",
-                subject: "English",
-                teacher: "Mrs. Sarah Johnson",
-                room: "205",
-            },
-        ],
-    },
-    {
-        day: "Tuesday",
-        slots: [
-            {
-                time: "07:30 - 08:30",
-                subject: "Biology",
-                teacher: "Mr. Agus Wijaya",
-                room: "Lab 3",
-            },
-            {
-                time: "08:45 - 09:45",
-                subject: "Indonesian",
-                teacher: "Mrs. Rina Susanti",
-                room: "301",
-            },
-            {
-                time: "10:00 - 11:00",
-                subject: "History",
-                teacher: "Mr. Joko Widodo",
-                room: "202",
-            },
-            {
-                time: "11:15 - 12:15",
-                subject: "PE",
-                teacher: "Mr. Andi Prasetyo",
-                room: "Field",
-            },
-        ],
-    },
+const timeSlots = [
+    "07:30 - 08:30",
+    "08:45 - 09:45",
+    "10:00 - 11:00",
+    "11:15 - 12:15",
+    "13:00 - 14:00",
+    "14:15 - 15:15",
 ];
 
 export default function StudentSchedule() {
+    const [schedules, setSchedules] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        // Fetch data dari API Laravel
+        fetch("http://127.0.0.1:8000/api/student/schedule")
+            .then((res) => res.json())
+            .then((res) => {
+                if (res.status === "success") {
+                    setSchedules(res.data);
+                }
+                setLoading(false);
+            })
+            .catch((err) => {
+                console.error("Gagal mengambil jadwal:", err);
+                setLoading(false);
+            });
+    }, []);
+
+    // Fungsi helper untuk mencocokkan data API dengan Grid Tabel
+    const getSlotData = (day: string, timeRange: string) => {
+        const startTimeLabel = timeRange.split(" - ")[0]; // Ambil "07:30"
+
+        return schedules.find((item) => {
+            // Cocokkan hari (case-insensitive)
+            const matchDay = item.day.toLowerCase() === day.toLowerCase();
+            // Cocokkan jam mulai (start_time di Laravel biasanya "07:30:00")
+            const matchTime = item.start_time.startsWith(startTimeLabel);
+
+            return matchDay && matchTime;
+        });
+    };
+
     return (
         <DashboardLayout
             role="student"
@@ -113,61 +93,63 @@ export default function StudentSchedule() {
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="table w-full">
-                        <thead>
-                            <tr>
-                                <th className="w-32">Time</th>
-                                {days.map((day) => (
-                                    <th key={day}>{day}</th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {[
-                                "07:30 - 08:30",
-                                "08:45 - 09:45",
-                                "10:00 - 11:00",
-                                "11:15 - 12:15",
-                                "13:00 - 14:00",
-                                "14:15 - 15:15",
-                            ].map((time, idx) => (
-                                <tr key={time}>
-                                    <td className="font-medium text-slate-600">
-                                        {time}
-                                    </td>
-                                    {days.map((day) => {
-                                        const dayData = scheduleData.find(
-                                            (d) => d.day === day,
-                                        );
-                                        const slot = dayData?.slots.find(
-                                            (s) => s.time === time,
-                                        );
-                                        return (
-                                            <td key={day}>
-                                                {slot ? (
-                                                    <div className="p-2 bg-primary-50 rounded-lg">
-                                                        <p className="font-semibold text-primary-700">
-                                                            {slot.subject}
-                                                        </p>
-                                                        <p className="text-xs text-slate-500">
-                                                            {slot.teacher}
-                                                        </p>
-                                                        <p className="text-xs text-slate-400">
-                                                            Room {slot.room}
-                                                        </p>
-                                                    </div>
-                                                ) : (
-                                                    <div className="p-2 bg-slate-50 rounded-lg text-center text-slate-400">
-                                                        -
-                                                    </div>
-                                                )}
-                                            </td>
-                                        );
-                                    })}
+                    {loading ? (
+                        <div className="py-10 text-center text-slate-500">
+                            Loading schedules...
+                        </div>
+                    ) : (
+                        <table className="table w-full">
+                            <thead>
+                                <tr>
+                                    <th className="w-32">Time</th>
+                                    {days.map((day) => (
+                                        <th key={day}>{day}</th>
+                                    ))}
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {timeSlots.map((time) => (
+                                    <tr key={time}>
+                                        <td className="font-medium text-slate-600">
+                                            {time}
+                                        </td>
+                                        {days.map((day) => {
+                                            const slot = getSlotData(day, time);
+                                            return (
+                                                <td key={day}>
+                                                    {slot ? (
+                                                        <div className="p-2 bg-primary-50 rounded-lg border border-primary-100">
+                                                            <p className="font-semibold text-primary-700">
+                                                                {slot.subject
+                                                                    ?.name ||
+                                                                    "Subject"}
+                                                            </p>
+                                                            <p className="text-xs text-slate-500">
+                                                                {slot.teacher
+                                                                    ?.name ||
+                                                                    "Teacher"}
+                                                            </p>
+                                                            <p className="text-xs text-slate-400">
+                                                                Room{" "}
+                                                                {slot
+                                                                    .class_detail
+                                                                    ?.room_name ||
+                                                                    "N/A"}
+                                                            </p>
+                                                        </div>
+                                                    ) : (
+                                                        <div className="p-2 bg-slate-50 rounded-lg text-center text-slate-400">
+                                                            -
+                                                        </div>
+                                                    )}
+                                                </td>
+                                            );
+                                        })}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    )}
                 </div>
             </Card>
         </DashboardLayout>

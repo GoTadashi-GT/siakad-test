@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\student\ScheduleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
@@ -17,5 +18,6 @@ Route::prefix('student')->group(
         Route::post('/profile/update', [StudentController::class, 'updateProfile']); // Route update data
 
         Route::middleware('auth:sanctum')->get('/grades', [GradesController::class, 'get_my_grades']);
+        Route::get('/schedule', [ScheduleController::class, 'index']);
     }
 );
