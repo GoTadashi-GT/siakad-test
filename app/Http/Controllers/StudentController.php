@@ -39,19 +39,24 @@ class StudentController extends Controller
     /**
      * Update student profile data for the logged in user.
      */
-    public function update(Request $request)
+    // app/Http/Controllers/StudentController.php
+
+    public function updateProfile(Request $request)
     {
-        // Ambil user yang sedang login
+        // Mengambil user yang sedang login via Sanctum
         $user = $request->user();
 
-        // Cari data student berdasarkan user_id
-        $student = StudentModel::where('user_id', $user->id)->first();
+        // Mencari data student yang terhubung dengan user tersebut
+        $student = \App\Models\StudentModel::where('user_id', $user->id)->first();
 
         if (!$student) {
-            return response()->json(['message' => 'Student not found'], 404);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Student data not found',
+            ], 404);
         }
 
-        // Validasi data yang masuk
+        // Validasi input (Tanpa guardian_name sesuai permintaan)
         $validated = $request->validate([
             'full_name'    => 'required|string|max:255',
             'email'        => 'required|email|unique:student,email,' . $student->id,
@@ -60,7 +65,7 @@ class StudentController extends Controller
             'date_of_birth' => 'nullable|date',
         ]);
 
-        // Update data
+        // Update hanya field yang ada di $fillable (image_952e50.png)
         $student->update($validated);
 
         return response()->json([
