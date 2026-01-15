@@ -17,4 +17,5 @@ class ScheduleController extends Controller
             'data' => $schedules,
         ]);
     }
+    //
 }
