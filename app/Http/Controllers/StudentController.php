@@ -5,54 +5,64 @@ namespace App\Http\Controllers;
 use App\Models\StudentModel;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class StudentController extends Controller
 {
     /**
-     * Get student profile data with relations for testing.
+     * Get student profile data based on logged in user.
      */
     public function getProfile(): JsonResponse
     {
-        // Fetch the first student with their parents and user account details
-        // $student = Student::with(['user', 'parent'])->first();
-        $student = StudentModel::with([
-            'user',
-            'parentChildren.parent.user',
-        ])->first();
+        // 1. Ambil ID user yang sedang login
+        $user = Auth::user();
+
+        $student = \App\Models\StudentModel::with('parentChildren.parent')
+                ->where('user_id', $user->id)
+                ->first();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $student,
+        ]);
+    }
+
+    /**
+     * Update student profile data for the logged in user.
+     */
+    // app/Http/Controllers/StudentController.php
+
+    public function updateProfile(Request $request)
+    {
+        // Mengambil user yang sedang login via Sanctum
+        $user = $request->user();
+
+        // Mencari data student yang terhubung dengan user tersebut
+        $student = \App\Models\StudentModel::where('user_id', $user->id)->first();
 
         if (!$student) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'No student data found in database.',
+                'message' => 'Student data not found',
             ], 404);
         }
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $student,
+        // Validasi input (Tanpa guardian_name sesuai permintaan)
+        $validated = $request->validate([
+            'full_name'    => 'required|string|max:255',
+            'email'        => 'required|email|unique:student,email,' . $student->id,
+            'phone_number' => 'nullable|string|max:20',
+            'home_address' => 'nullable|string',
+            'date_of_birth' => 'nullable|date',
         ]);
-    }
-    public function updateProfile(Request $request)
-    {
-        // Gunakan StudentModel, bukan Student
-        $student = StudentModel::query()->where('id', 1)->first();
 
-        if (!$student) {
-            return response()->json(['status' => 'error', 'message' => 'Data tidak ditemukan'], 404);
-        }
-
-        // Ambil data dari request yang sesuai dengan $fillable di model
-        $student->update($request->only([
-            'full_name',
-            'email',
-            'phone_number',
-            'date_of_birth',
-            'home_address',
-        ]));
-
+        // Update hanya field yang ada di $fillable (image_952e50.png)
+        $student->update($validated);
+        $student->load('parentChildren.parent');
         return response()->json([
             'status' => 'success',
-            'data' => $student,
+            'message' => 'Profile updated successfully',
+            'data'   => $student,
         ]);
     }
 }

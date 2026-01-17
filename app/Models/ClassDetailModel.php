@@ -20,6 +20,7 @@ class ClassDetailModel extends Model
     protected $fillable = [
         'class_id',
         'academic_id',
+        'room_name',
     ];
 
     /*
