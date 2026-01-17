@@ -20,4 +20,5 @@ Route::prefix('student')->middleware('auth:sanctum')->group(function () {
     // Route Akademik lainnya
     Route::get('/grades', [GradesController::class, 'get_my_grades']);
     Route::get('/schedule', [ScheduleController::class, 'index']);
+    Route::get('/student/schedule', [StudentController::class, 'getSchedule']);
 });

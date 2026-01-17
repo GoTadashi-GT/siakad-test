@@ -56,13 +56,31 @@ class StudentController extends Controller
             'date_of_birth' => 'nullable|date',
         ]);
 
-        // Update hanya field yang ada di $fillable (image_952e50.png)
         $student->update($validated);
         $student->load('parentChildren.parent');
         return response()->json([
             'status' => 'success',
             'message' => 'Profile updated successfully',
             'data'   => $student,
+        ]);
+    }
+    //to get schedule
+    public function getSchedule(Request $request)
+    {
+        $user = $request->user();
+
+        $student = \App\Models\StudentModel::where('user_id', $user->id)->first();
+
+        if (!$student) {
+            return response()->json(['message' => 'Student not found'], 404);
+        }
+        $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher', 'class_detail'])
+        ->where('class_detail_id', $student->class_detail_id)
+        ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $schedules,
         ]);
     }
 }
