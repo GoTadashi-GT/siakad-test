@@ -45,56 +45,66 @@ export default function StudentSchedule() {
     const [userInfo, setUserInfo] = useState({
         name: "Loading...",
         initials: "??",
-        className: "Loading Class...",
+        studentId: "-", // State untuk menyimpan ID
     });
 
     useEffect(() => {
         const fetchData = async () => {
-            // 1. Ambil Nama dari LocalStorage
-            // PENTING: Pastikan saat login kamu set localStorage.setItem("user_name", ...)
-            const nameFromStorage =
-                localStorage.getItem("user_name") || "Alexa Johnson";
-            const initials = nameFromStorage
-                .split(" ")
-                .map((n) => n[0])
-                .join("")
-                .toUpperCase();
-
-            setUserInfo((prev) => ({
-                ...prev,
-                name: nameFromStorage,
-                initials,
-            }));
+            setLoading(true);
+            const token = localStorage.getItem("auth_token");
+            const headers = {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+            };
 
             try {
-                const token = localStorage.getItem("auth_token");
-                const response = await fetch(
-                    "http://127.0.0.1:8000/api/student/schedule",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                            Accept: "application/json",
-                        },
-                    },
+                // 1. Ambil Data Profil untuk Nama & Student ID
+                const profileRes = await fetch(
+                    "http://127.0.0.1:8000/api/student/profile",
+                    { headers },
                 );
-                const res = await response.json();
+                const profileData = await profileRes.json();
 
-                if (res.status === "success") {
-                    setSchedules(res.data);
+                let currentName = "Student";
+                let currentId = "-";
 
-                    // 2. Ambil Nama Kelas dari data jadwal pertama
-                    if (res.data.length > 0) {
-                        const firstSchedule = res.data[0];
-                        setUserInfo((prev) => ({
-                            ...prev,
-                            className:
-                                firstSchedule.class_detail?.name ||
-                                "Class Detail Not Set",
-                        }));
-                    }
+                if (profileData.status === "success" || profileData.data) {
+                    const data = profileData.data || profileData;
+                    currentName = data.full_name || "Student";
+                    // Ambil ID (sesuaikan jika di database namanya 'student_id' atau 'id')
+                    currentId = data.student_id || data.id || "-";
+
+                    // Update LocalStorage agar sinkron
+                    localStorage.setItem("user_name", currentName);
                 }
+
+                const initials =
+                    currentName
+                        .split(" ")
+                        .filter(Boolean)
+                        .map((n: string) => n[0])
+                        .join("")
+                        .toUpperCase() || "S";
+
+                // 2. Ambil Data Jadwal
+                const scheduleRes = await fetch(
+                    "http://127.0.0.1:8000/api/student/schedule",
+                    { headers },
+                );
+                const scheduleData = await scheduleRes.json();
+
+                if (scheduleData.status === "success") {
+                    setSchedules(scheduleData.data);
+                }
+
+                // Set Info User ke State
+                setUserInfo({
+                    name: currentName,
+                    initials: initials,
+                    studentId: currentId,
+                });
             } catch (err) {
-                console.error("Gagal mengambil jadwal:", err);
+                console.error("Fetch error:", err);
             } finally {
                 setLoading(false);
             }
@@ -104,9 +114,10 @@ export default function StudentSchedule() {
     }, []);
 
     const getSlotData = (day: string, timeRange: string) => {
-        const startTimeLabel = timeRange.split(" - ")[0];
+        const startTimeLabel = timeRange.split(" - ")[0]; // Mengambil "07:30"
         return schedules.find((item) => {
             const matchDay = item.day.toLowerCase() === day.toLowerCase();
+            // Cek jika jam mulai di database (07:30:00) diawali dengan label (07:30)
             const matchTime = item.start_time.startsWith(startTimeLabel);
             return matchDay && matchTime;
         });
@@ -118,7 +129,7 @@ export default function StudentSchedule() {
             roleLabel="Student Portal"
             userName={userInfo.name}
             userInitials={userInfo.initials}
-            userRole={`Student - ${userInfo.className}`}
+            userRole={`Student ID: ${userInfo.studentId}`} // Menampilkan ID di bawah nama
             pageTitle="Class Schedule"
             pageSubtitle="Your weekly class schedule"
             sidebarItems={sidebarItems}
@@ -133,8 +144,8 @@ export default function StudentSchedule() {
 
                 <div className="overflow-x-auto">
                     {loading ? (
-                        <div className="py-10 text-center text-slate-500">
-                            Loading schedules...
+                        <div className="py-10 text-center text-slate-500 font-medium italic">
+                            Loading your schedules...
                         </div>
                     ) : (
                         <table className="table w-full border-collapse">
