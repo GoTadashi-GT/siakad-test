@@ -17,22 +17,13 @@ class StudentController extends Controller
         // 1. Ambil ID user yang sedang login
         $user = Auth::user();
 
-        // 2. Cari data student yang memiliki user_id tersebut
-        $student = StudentModel::with([
-            'user',
-            'parentChildren.parent.user',
-        ])->where('user_id', $user->id)->first();
-
-        if (!$student) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Profile data not found for this user.',
-            ], 404);
-        }
+        $student = \App\Models\StudentModel::with('parentChildren.parent')
+                ->where('user_id', $user->id)
+                ->first();
 
         return response()->json([
             'status' => 'success',
-            'data' => $student,
+            'data'   => $student,
         ]);
     }
 
@@ -67,7 +58,7 @@ class StudentController extends Controller
 
         // Update hanya field yang ada di $fillable (image_952e50.png)
         $student->update($validated);
-
+        $student->load('parentChildren.parent');
         return response()->json([
             'status' => 'success',
             'message' => 'Profile updated successfully',

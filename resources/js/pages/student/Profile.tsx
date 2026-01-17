@@ -187,9 +187,11 @@ export default function StudentProfile() {
                             <ProfileField
                                 label="Parent/Guardian"
                                 value={
-                                    student?.guardian_name ||
-                                    student?.parent?.full_name ||
-                                    "-"
+                                    // Jika ada data di array parentChildren, ambil nama parent yang pertama
+                                    student?.parent_children?.length > 0
+                                        ? student.parent_children[0].parent
+                                              ?.full_name
+                                        : "No Guardian Linked"
                                 }
                                 isHighlight
                             />
