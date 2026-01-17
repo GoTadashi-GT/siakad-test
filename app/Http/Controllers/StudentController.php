@@ -56,7 +56,6 @@ class StudentController extends Controller
             'date_of_birth' => 'nullable|date',
         ]);
 
-        // Update hanya field yang ada di $fillable (image_952e50.png)
         $student->update($validated);
         $student->load('parentChildren.parent');
         return response()->json([
