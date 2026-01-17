@@ -74,9 +74,9 @@ class StudentController extends Controller
         if (!$student) {
             return response()->json(['message' => 'Student not found'], 404);
         }
-        $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher'])
-            ->where('class_detail_id', $student->class_detail_id)
-            ->get();
+        $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher', 'class_detail'])
+        ->where('class_detail_id', $student->class_detail_id)
+        ->get();
 
         return response()->json([
             'status' => 'success',
