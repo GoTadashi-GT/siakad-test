@@ -44,18 +44,31 @@ export default function StudentSchedule() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/api/student/schedule")
-            .then((res) => res.json())
-            .then((res) => {
+        const fetchSchedule = async () => {
+            try {
+                const token = localStorage.getItem("auth_token"); // Pastikan nama key sesuai saat login
+                const response = await fetch(
+                    "http://127.0.0.1:8000/api/student/schedule",
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            Accept: "application/json",
+                        },
+                    },
+                );
+                const res = await response.json();
+
                 if (res.status === "success") {
                     setSchedules(res.data);
                 }
-                setLoading(false);
-            })
-            .catch((err) => {
+            } catch (err) {
                 console.error("Gagal mengambil jadwal:", err);
+            } finally {
                 setLoading(false);
-            });
+            }
+        };
+
+        fetchSchedule();
     }, []);
 
     const getSlotData = (day: string, timeRange: string) => {

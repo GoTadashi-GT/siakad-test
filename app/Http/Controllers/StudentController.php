@@ -64,4 +64,23 @@ class StudentController extends Controller
             'data'   => $student,
         ]);
     }
+    //to get schedule
+    public function getSchedule(Request $request)
+    {
+        $user = $request->user();
+
+        $student = \App\Models\StudentModel::where('user_id', $user->id)->first();
+
+        if (!$student) {
+            return response()->json(['message' => 'Student not found'], 404);
+        }
+        $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher'])
+            ->where('class_detail_id', $student->class_detail_id)
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $schedules,
+        ]);
+    }
 }
