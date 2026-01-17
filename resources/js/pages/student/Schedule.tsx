@@ -42,11 +42,32 @@ const timeSlots = [
 export default function StudentSchedule() {
     const [schedules, setSchedules] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
+    const [userInfo, setUserInfo] = useState({
+        name: "Loading...",
+        initials: "??",
+        className: "Loading Class...",
+    });
 
     useEffect(() => {
-        const fetchSchedule = async () => {
+        const fetchData = async () => {
+            // 1. Ambil Nama dari LocalStorage
+            // PENTING: Pastikan saat login kamu set localStorage.setItem("user_name", ...)
+            const nameFromStorage =
+                localStorage.getItem("user_name") || "Alexa Johnson";
+            const initials = nameFromStorage
+                .split(" ")
+                .map((n) => n[0])
+                .join("")
+                .toUpperCase();
+
+            setUserInfo((prev) => ({
+                ...prev,
+                name: nameFromStorage,
+                initials,
+            }));
+
             try {
-                const token = localStorage.getItem("auth_token"); // Pastikan nama key sesuai saat login
+                const token = localStorage.getItem("auth_token");
                 const response = await fetch(
                     "http://127.0.0.1:8000/api/student/schedule",
                     {
@@ -60,6 +81,17 @@ export default function StudentSchedule() {
 
                 if (res.status === "success") {
                     setSchedules(res.data);
+
+                    // 2. Ambil Nama Kelas dari data jadwal pertama
+                    if (res.data.length > 0) {
+                        const firstSchedule = res.data[0];
+                        setUserInfo((prev) => ({
+                            ...prev,
+                            className:
+                                firstSchedule.class_detail?.name ||
+                                "Class Detail Not Set",
+                        }));
+                    }
                 }
             } catch (err) {
                 console.error("Gagal mengambil jadwal:", err);
@@ -68,7 +100,7 @@ export default function StudentSchedule() {
             }
         };
 
-        fetchSchedule();
+        fetchData();
     }, []);
 
     const getSlotData = (day: string, timeRange: string) => {
@@ -84,9 +116,9 @@ export default function StudentSchedule() {
         <DashboardLayout
             role="student"
             roleLabel="Student Portal"
-            userInitials="AS"
-            userName="Ahmad Santoso"
-            userRole="Student - Class XII IPA 1"
+            userName={userInfo.name}
+            userInitials={userInfo.initials}
+            userRole={`Student - ${userInfo.className}`}
             pageTitle="Class Schedule"
             pageSubtitle="Your weekly class schedule"
             sidebarItems={sidebarItems}
@@ -105,44 +137,59 @@ export default function StudentSchedule() {
                             Loading schedules...
                         </div>
                     ) : (
-                        <table className="table w-full">
+                        <table className="table w-full border-collapse">
                             <thead>
-                                <tr>
-                                    <th className="w-32">Time</th>
+                                <tr className="bg-slate-50">
+                                    <th className="w-32 p-4 text-left text-slate-600 font-semibold border-b">
+                                        Time
+                                    </th>
                                     {days.map((day) => (
-                                        <th key={day}>{day}</th>
+                                        <th
+                                            key={day}
+                                            className="p-4 text-left text-slate-600 font-semibold border-b"
+                                        >
+                                            {day}
+                                        </th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {timeSlots.map((time) => (
-                                    <tr key={time}>
-                                        <td className="font-medium text-slate-600">
+                                    <tr
+                                        key={time}
+                                        className="hover:bg-slate-50/50 transition-colors"
+                                    >
+                                        <td className="p-4 font-medium text-slate-600 border-b">
                                             {time}
                                         </td>
                                         {days.map((day) => {
                                             const slot = getSlotData(day, time);
                                             return (
-                                                <td key={day}>
+                                                <td
+                                                    key={day}
+                                                    className="p-2 border-b"
+                                                >
                                                     {slot ? (
-                                                        <div className="p-2 bg-primary-50 rounded-lg border border-primary-100">
-                                                            <p className="font-semibold text-primary-700">
+                                                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 shadow-sm">
+                                                            <p className="font-bold text-blue-700 text-sm">
                                                                 {slot.subject
                                                                     ?.name ||
                                                                     "Subject"}
                                                             </p>
-                                                            <p className="text-xs text-slate-500">
+                                                            <p className="text-xs text-slate-500 mt-1">
                                                                 {slot.teacher
                                                                     ?.full_name ||
                                                                     "Teacher"}
                                                             </p>
-                                                            <p className="text-[10px] text-primary-400 mt-1">
-                                                                Room{" "}
-                                                                {slot
-                                                                    .class_detail
-                                                                    ?.room_name ||
-                                                                    "N/A"}
-                                                            </p>
+                                                            <div className="mt-2 flex items-center gap-1">
+                                                                <span className="text-[10px] px-2 py-0.5 bg-blue-200/50 text-blue-700 rounded-full font-medium">
+                                                                    Room{" "}
+                                                                    {slot
+                                                                        .class_detail
+                                                                        ?.room_name ||
+                                                                        "N/A"}
+                                                                </span>
+                                                            </div>
                                                         </div>
                                                     ) : (
                                                         <div className="p-2 text-center text-slate-300">

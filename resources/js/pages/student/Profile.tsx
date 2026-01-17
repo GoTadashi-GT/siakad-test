@@ -66,7 +66,6 @@ export default function StudentProfile() {
         const token = localStorage.getItem("auth_token");
         const formData = new FormData(e.currentTarget);
 
-        // HILANGKAN GUARDIAN_NAME DI SINI AGAR TIDAK ERROR 500
         const payload = {
             full_name: formData.get("full_name"),
             email: formData.get("email"),
