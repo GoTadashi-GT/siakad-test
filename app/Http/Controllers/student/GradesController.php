@@ -50,10 +50,15 @@ class GradesController extends Controller
 
         // Transform data sesuai kebutuhan frontend V2.0 (Success)
         $grades = $gradeService->parsedGradesData($grades)->values(); // reset index
+        $overallGPA = $grades
+            ->pluck('average')
+            ->filter(fn($val) => is_numeric($val))
+            ->avg();
 
         return response()->json([
             'student' => $student,
             'grades'  => $grades,
+            'overallGPA' => round($overallGPA, 2),
         ], 200);
     }
 }
