@@ -8,6 +8,7 @@ use App\Services\GradeService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class StudentController extends Controller
 {
@@ -71,13 +72,24 @@ class StudentController extends Controller
     {
         $user = $request->user();
 
+        // 1. Cari data murid berdasarkan user yang login
         $student = \App\Models\StudentModel::where('user_id', $user->id)->first();
 
         if (!$student) {
             return response()->json(['message' => 'Student not found'], 404);
         }
+
+        $classStudent = \DB::table('class_students')
+            ->where('student_id', $student->id)
+            ->first();
+
+        if (!$classStudent) {
+            return response()->json(['status' => 'success', 'data' => []]);
+        }
+
+        // 3. Ambil jadwal berdasarkan class_detail_id tersebut
         $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher', 'class_detail'])
-            ->where('class_detail_id', $student->class_detail_id)
+            ->where('class_detail_id', $classStudent->class_detail_id)
             ->get();
 
         return response()->json([
