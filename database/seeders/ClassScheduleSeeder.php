@@ -19,11 +19,75 @@ class ClassScheduleSeeder extends Seeder
         //
         ClassScheduleModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
-            'subject_id' => SubjectModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
             'teacher_id' => TeacherModel::first()->id,
             'day' => ClassScheduleModel::DAY_MONDAY,
             'start_time' => '07:30',
             'end_time' => '09:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Ilmu Pengetahuan Alam')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_MONDAY,
+            'start_time' => '09:00',
+            'end_time' => '11:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Bahasa Jawa')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_MONDAY,
+            'start_time' => '11:00',
+            'end_time' => '12:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Ilmu Pengetahuan Sosial')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_MONDAY,
+            'start_time' => '13:00',
+            'end_time' => '15:00',
+        ]);
+
+        //
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Seni Budaya')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_TUESDAY,
+            'start_time' => '07:30',
+            'end_time' => '09:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Ilmu Pengetahuan Sosial')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_TUESDAY,
+            'start_time' => '09:00',
+            'end_time' => '11:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Matematika')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_TUESDAY,
+            'start_time' => '11:00',
+            'end_time' => '12:00',
+        ]);
+
+        ClassScheduleModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::where('name', 'Bahasa Indonesia')->first()->id,
+            'teacher_id' => TeacherModel::first()->id,
+            'day' => ClassScheduleModel::DAY_TUESDAY,
+            'start_time' => '13:00',
+            'end_time' => '15:00',
         ]);
     }
 }
