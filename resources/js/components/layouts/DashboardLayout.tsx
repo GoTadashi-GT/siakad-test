@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, usePage, router } from "@inertiajs/react";
+import { useAuth } from "@/hooks/useAuth";
 
 interface SidebarItem {
     path: string;
@@ -9,11 +10,11 @@ interface SidebarItem {
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
-    role: string;
-    roleLabel: string;
-    userInitials: string;
-    userName: string;
-    userRole: string;
+    // role: string;
+    // roleLabel: string;
+    // userInitials: string;
+    // userName: string;
+    // userRole: string;
     pageTitle: string;
     pageSubtitle?: string;
     sidebarItems: SidebarItem[];
@@ -115,25 +116,32 @@ const Icons = {
 
 export default function DashboardLayout({
     children,
-    role,
-    roleLabel,
-    userInitials,
-    userName,
-    userRole,
+    // role,
+    // roleLabel,
+    // userInitials,
+    // userName,
+    // userRole,
     pageTitle,
     pageSubtitle,
     sidebarItems,
 }: DashboardLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { user, loading } = useAuth();
     const page = usePage();
+
+    // Jika belum login, redirect ke halaman login
+    if (loading) return null;
+    if (!user) {
+        router.visit("/login");
+        return null;
+    }
+    const roleLabel = user.role + " Portal";
 
     const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
     const closeSidebar = () => setSidebarOpen(false);
 
     const handleLogout = async () => {
         const token = localStorage.getItem("auth_token");
-
-        console.warn("Logging out with token:", token);
 
         await fetch("/api/logout", {
             method: "POST",
@@ -146,8 +154,6 @@ export default function DashboardLayout({
         localStorage.removeItem("auth_token");
         localStorage.removeItem("user_role");
         localStorage.removeItem("user_email");
-
-        console.log("Logged out successfully");
 
         router.visit("/login");
     };
@@ -202,15 +208,15 @@ export default function DashboardLayout({
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center">
                                 <span className="text-white font-semibold">
-                                    {userInitials}
+                                    {user.initials}
                                 </span>
                             </div>
                             <div className="flex-1 min-w-0">
                                 <p className="text-white text-sm font-medium truncate">
-                                    {userName}
+                                    {user.name}
                                 </p>
                                 <p className="text-slate-400 text-xs truncate">
-                                    {userRole}
+                                    {user.userRole}
                                 </p>
                             </div>
                             {/* <Link

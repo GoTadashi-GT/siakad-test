@@ -9,7 +9,11 @@ use App\Http\Controllers\student\GradesController;
 Route::get('/ping', fn() => response()->json(['ok' => true]));
 
 Route::post('/login', [AuthController::class, 'login'])->name('login');
-Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+});
 
 // This route will be accessible via: http://localhost:8000/api/student/profile
 Route::prefix('student')->middleware('auth:sanctum')->group(function () {
