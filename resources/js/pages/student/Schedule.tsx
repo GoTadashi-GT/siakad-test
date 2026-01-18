@@ -43,9 +43,9 @@ export default function StudentSchedule() {
     const [schedules, setSchedules] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [userInfo, setUserInfo] = useState({
-        name: "Loading...",
-        initials: "??",
-        studentId: "-", // State untuk menyimpan ID
+        name: "Student",
+        initials: "S",
+        studentId: "-",
     });
 
     useEffect(() => {
@@ -58,35 +58,31 @@ export default function StudentSchedule() {
             };
 
             try {
-                // 1. Ambil Data Profil untuk Nama & Student ID
+                // 1. Fetch Profile
                 const profileRes = await fetch(
                     "http://127.0.0.1:8000/api/student/profile",
                     { headers },
                 );
                 const profileData = await profileRes.json();
 
-                let currentName = "Student";
-                let currentId = "-";
-
                 if (profileData.status === "success" || profileData.data) {
                     const data = profileData.data || profileData;
-                    currentName = data.full_name || "Student";
-                    // Ambil ID (sesuaikan jika di database namanya 'student_id' atau 'id')
-                    currentId = data.student_id || data.id || "-";
+                    const name = data.full_name || "Student";
 
-                    // Update LocalStorage agar sinkron
-                    localStorage.setItem("user_name", currentName);
+                    setUserInfo({
+                        name: name,
+                        initials: name
+                            .split(" ")
+                            .filter(Boolean)
+                            .map((n: string) => n[0])
+                            .join("")
+                            .toUpperCase()
+                            .slice(0, 2),
+                        studentId: data.student_id || data.id || "-",
+                    });
                 }
 
-                const initials =
-                    currentName
-                        .split(" ")
-                        .filter(Boolean)
-                        .map((n: string) => n[0])
-                        .join("")
-                        .toUpperCase() || "S";
-
-                // 2. Ambil Data Jadwal
+                // 2. Fetch Schedule
                 const scheduleRes = await fetch(
                     "http://127.0.0.1:8000/api/student/schedule",
                     { headers },
@@ -96,13 +92,6 @@ export default function StudentSchedule() {
                 if (scheduleData.status === "success") {
                     setSchedules(scheduleData.data);
                 }
-
-                // Set Info User ke State
-                setUserInfo({
-                    name: currentName,
-                    initials: initials,
-                    studentId: currentId,
-                });
             } catch (err) {
                 console.error("Fetch error:", err);
             } finally {
@@ -114,11 +103,19 @@ export default function StudentSchedule() {
     }, []);
 
     const getSlotData = (day: string, timeRange: string) => {
-        const startTimeLabel = timeRange.split(" - ")[0]; // Mengambil "07:30"
+        const startTimeLabel = timeRange.split(" - ")[0]; // Contoh: "07:30"
+
         return schedules.find((item) => {
+            // Bandingkan hari (case-insensitive)
             const matchDay = item.day.toLowerCase() === day.toLowerCase();
-            // Cek jika jam mulai di database (07:30:00) diawali dengan label (07:30)
-            const matchTime = item.start_time.startsWith(startTimeLabel);
+
+            // Bandingkan jam: Ambil 5 karakter pertama saja (07:30:00 -> 07:30)
+            // Ini krusial agar 07:30:00 di DB cocok dengan 07:30 di UI
+            const dbStartTime = item.start_time
+                ? item.start_time.substring(0, 5)
+                : "";
+            const matchTime = dbStartTime === startTimeLabel;
+
             return matchDay && matchTime;
         });
     };
@@ -129,7 +126,7 @@ export default function StudentSchedule() {
             roleLabel="Student Portal"
             userName={userInfo.name}
             userInitials={userInfo.initials}
-            userRole={`Student ID: ${userInfo.studentId}`} // Menampilkan ID di bawah nama
+            userRole={`Student ID: ${userInfo.studentId}`}
             pageTitle="Class Schedule"
             pageSubtitle="Your weekly class schedule"
             sidebarItems={sidebarItems}
@@ -181,19 +178,23 @@ export default function StudentSchedule() {
                                                     className="p-2 border-b"
                                                 >
                                                     {slot ? (
-                                                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 shadow-sm">
-                                                            <p className="font-bold text-blue-700 text-sm">
-                                                                {slot.subject
-                                                                    ?.name ||
-                                                                    "Subject"}
-                                                            </p>
-                                                            <p className="text-xs text-slate-500 mt-1">
-                                                                {slot.teacher
-                                                                    ?.full_name ||
-                                                                    "Teacher"}
-                                                            </p>
-                                                            <div className="mt-2 flex items-center gap-1">
-                                                                <span className="text-[10px] px-2 py-0.5 bg-blue-200/50 text-blue-700 rounded-full font-medium">
+                                                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 shadow-sm min-h-[100px] flex flex-col justify-between">
+                                                            <div>
+                                                                <p className="font-bold text-blue-700 text-sm leading-tight">
+                                                                    {slot
+                                                                        .subject
+                                                                        ?.name ||
+                                                                        "Subject"}
+                                                                </p>
+                                                                <p className="text-[11px] text-slate-500 mt-1 line-clamp-1">
+                                                                    {slot
+                                                                        .teacher
+                                                                        ?.full_name ||
+                                                                        "Teacher"}
+                                                                </p>
+                                                            </div>
+                                                            <div className="mt-2">
+                                                                <span className="text-[10px] px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">
                                                                     Room{" "}
                                                                     {slot
                                                                         .class_detail
@@ -203,7 +204,7 @@ export default function StudentSchedule() {
                                                             </div>
                                                         </div>
                                                     ) : (
-                                                        <div className="p-2 text-center text-slate-300">
+                                                        <div className="p-2 text-center text-slate-200">
                                                             -
                                                         </div>
                                                     )}
