@@ -21,9 +21,120 @@ class AttendanceSeeder extends Seeder
         AttendanceModel::updateOrCreate([
             'class_detail_id' => ClassDetailModel::first()->id,
             'subject_id' => SubjectModel::first()->id,
-            'student_id' => StudentModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
             'recorded_by' => TeacherModel::first()->id,
             'date' => now(),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(1),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(2),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(3),
+            'status' => AttendanceModel::STATUS_ABSENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(4),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student1@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(5),
+            'status' => AttendanceModel::STATUS_LATE,
+            'notes' => null,
+        ]);
+
+        // 
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now(),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(1),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(2),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(3),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(4),
+            'status' => AttendanceModel::STATUS_PRESENT,
+            'notes' => null,
+        ]);
+
+        AttendanceModel::updateOrCreate([
+            'class_detail_id' => ClassDetailModel::first()->id,
+            'subject_id' => SubjectModel::first()->id,
+            'student_id' => StudentModel::where('email', 'student2@example.com')->first()->id,
+            'recorded_by' => TeacherModel::first()->id,
+            'date' => now()->subDay(5),
             'status' => AttendanceModel::STATUS_PRESENT,
             'notes' => null,
         ]);

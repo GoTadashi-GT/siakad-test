@@ -3,6 +3,7 @@
 use App\Http\Controllers\student\ScheduleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\student\AttendanceController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\student\GradesController;
 
@@ -25,4 +26,5 @@ Route::prefix('student')->middleware('auth:sanctum')->group(function () {
     Route::get('/grades', [GradesController::class, 'get_my_grades']);
     Route::get('/schedule', [ScheduleController::class, 'index']);
     Route::get('/student/schedule', [StudentController::class, 'getSchedule']);
+    Route::get('/attendance', [AttendanceController::class, 'get_my_attendance']);
 });
