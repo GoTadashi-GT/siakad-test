@@ -18,6 +18,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // This route will be accessible via: http://localhost:8000/api/student/profile
 Route::prefix('student')->middleware('auth:sanctum')->group(function () {
+    Route::get('/dashboard', [StudentController::class, 'getDashboardData']);
+
     // Route Profile (Sekarang aman dengan Sanctum)
     Route::get('/profile', [StudentController::class, 'getProfile']);
     Route::post('/profile/update', [StudentController::class, 'updateProfile']);

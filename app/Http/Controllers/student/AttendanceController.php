@@ -51,7 +51,7 @@ class AttendanceController extends Controller
             'attendance_rate' => $attendanceRate,
             'attendance_count' => $counts,
             'attendance' => $this->parsedAttendanceData($attendanceRecords),
-        ]);
+        ], 200);
     }
 
     /**

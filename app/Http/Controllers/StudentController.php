@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\StudentModel;
+use App\Services\AttendanceService;
+use App\Services\GradeService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
@@ -18,8 +20,8 @@ class StudentController extends Controller
         $user = Auth::user();
 
         $student = \App\Models\StudentModel::with('parentChildren.parent')
-                ->where('user_id', $user->id)
-                ->first();
+            ->where('user_id', $user->id)
+            ->first();
 
         return response()->json([
             'status' => 'success',
@@ -75,12 +77,33 @@ class StudentController extends Controller
             return response()->json(['message' => 'Student not found'], 404);
         }
         $schedules = \App\Models\ClassScheduleModel::with(['subject', 'teacher', 'class_detail'])
-        ->where('class_detail_id', $student->class_detail_id)
-        ->get();
+            ->where('class_detail_id', $student->class_detail_id)
+            ->get();
 
         return response()->json([
             'status' => 'success',
             'data' => $schedules,
         ]);
+    }
+
+    public function getDashboardData(
+        Request $request,
+        AttendanceService $attendanceService,
+        GradeService $gradeService
+    ): JsonResponse {
+        $user = $request->user();
+        $student = StudentModel::where('user_id', $user->id)->firstOrFail();
+
+
+        // ambil data kehadiran
+        $attendanceSummary = $attendanceService->countAttendanceRate($student);
+
+        // ambil data nilai
+        $averageGrades = $gradeService->calcGradesAverage($student);
+
+        return response()->json([
+            'attendance_rate' => $attendanceSummary,
+            'average_grades' => $averageGrades,
+        ], 200);
     }
 }
