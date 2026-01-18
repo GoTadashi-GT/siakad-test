@@ -130,16 +130,17 @@ export default function StudentGrades() {
             })
             .then((data) => {
                 setGrades(data.grades);
+                setOverallGPA(data.overallGPA);
 
-                // contoh perhitungan GPA sederhana
-                if (data.grades?.length) {
-                    const avg =
-                        data.grades.reduce(
-                            (sum: number, g: Grade) => sum + g.average,
-                            0,
-                        ) / data.grades.length;
-                    setOverallGPA(Number(avg.toFixed(2)));
-                }
+                // // contoh perhitungan GPA sederhana
+                // if (data.grades?.length) {
+                //     const avg =
+                //         data.grades.reduce(
+                //             (sum: number, g: Grade) => sum + g.average,
+                //             0,
+                //         ) / data.grades.length;
+                //     setOverallGPA(Number(avg.toFixed(2)));
+                // }
             })
             .catch((err) => {
                 console.error(err);

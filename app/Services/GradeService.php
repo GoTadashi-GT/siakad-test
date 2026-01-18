@@ -81,9 +81,9 @@ class GradeService
     }
 
     /**
-     * Count Grades Average for a given student.
+     * Calculate Grades Average for a given student.
      */
-    function countGradesAverage($student): float
+    function calcGradesAverage($student): float
     {
         $grades = StudentGradeModel::with(['subject', 'assignment'])
             ->where('student_id', $student->id)
@@ -94,7 +94,11 @@ class GradeService
         }
 
         $parsedGrades = $this->parsedGradesData($grades);
+        $average = $parsedGrades
+            ->pluck('average')
+            ->filter(fn($val) => is_numeric($val))
+            ->avg();
 
-        return round($parsedGrades->average, 2);
+        return round($average, 2);
     }
 }

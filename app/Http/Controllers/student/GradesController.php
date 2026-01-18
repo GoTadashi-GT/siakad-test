@@ -54,6 +54,6 @@ class GradesController extends Controller
         return response()->json([
             'student' => $student,
             'grades'  => $grades,
-        ]);
+        ], 200);
     }
 }
