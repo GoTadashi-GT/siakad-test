@@ -9,33 +9,18 @@ class FixStudentScheduleSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Pastikan ada data di tabel class_details
-        DB::table('class_details')->updateOrInsert(
-            ['id' => 1],
-            ['room_name' => 'Room 101', 'class_name' => 'VII-A']
-        );
+        // 1. Update Room Name di class_details (Sesuai kolom yang ada di image_6f2ec1)
+        DB::table('class_details')->where('id', 1)->update([
+            'room_name' => 'Room 101',
+        ]);
 
-        // 2. Hubungkan Budi (ID 1) ke Kelas ID 1 di tabel pivot
-        // Inilah "jembatan" yang dicari oleh Controller kamu
+        // 2. Hubungkan Budi Santoso (Student ID 1) ke Kelas (Class Detail ID 1)
+        // Ini adalah tabel 'class_students' yang kamu cek di image_6f9b02
         DB::table('class_students')->updateOrInsert(
             ['student_id' => 1],
             ['class_detail_id' => 1]
         );
 
-        // 3. Pastikan Jadwal ada untuk Kelas ID 1
-        DB::table('class_schedules')->updateOrInsert(
-            [
-                'class_detail_id' => 1,
-                'day' => 'monday',
-                'start_time' => '07:30:00',
-            ],
-            [
-                'subject_id' => 1, // Pastikan ada subject ID 1
-                'teacher_id' => 1, // Pastikan ada teacher ID 1
-                'end_time' => '08:30:00',
-            ]
-        );
-
-        $this->command->info('Data Budi dan Jadwal sudah dipaksa terhubung!');
+        $this->command->info('Jembatan data Budi sudah berhasil dipasang!');
     }
 }
