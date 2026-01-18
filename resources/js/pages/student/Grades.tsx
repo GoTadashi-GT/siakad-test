@@ -115,7 +115,6 @@ export default function StudentGrades() {
     useEffect(() => {
         const token = localStorage.getItem("auth_token");
 
-        console.warn("Fetching grades with token:", token);
         fetch("/api/student/grades", {
             method: "GET",
             headers: {
@@ -130,18 +129,15 @@ export default function StudentGrades() {
                 return res.json();
             })
             .then((data) => {
-                console.warn(data);
                 setGrades(data.grades);
-                console.log(data.grades[0].subject.name);
 
                 // contoh perhitungan GPA sederhana
                 if (data.grades?.length) {
                     const avg =
                         data.grades.reduce(
                             (sum: number, g: Grade) => sum + g.average,
-                            0
+                            0,
                         ) / data.grades.length;
-                    console.warn("Calculated GPA:", avg);
                     setOverallGPA(Number(avg.toFixed(2)));
                 }
             })
@@ -232,8 +228,8 @@ export default function StudentGrades() {
                                         item.grade.startsWith("A")
                                             ? "success"
                                             : item.grade.startsWith("B")
-                                            ? "info"
-                                            : "warning"
+                                              ? "info"
+                                              : "warning"
                                     }
                                 >
                                     {item.grade}
